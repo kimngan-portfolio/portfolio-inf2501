@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger, Flip, SplitText, ScrollToPlugin);
 
 export function initMotionSystem() {
   initThemeToggle();
+  initHeaderScrollState();
   initResponsiveNav();
   initLightbox();
   initProjectFlipFilter();
@@ -125,6 +126,17 @@ export function initMotionSystem() {
       lenis.destroy();
     };
   });
+}
+
+/* ================= HEADER SCROLL TINT (TRANSPARENT ON TOP -> COLORED ON SCROLL) ================= */
+function initHeaderScrollState() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const update = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
 }
 
 /* ================= LIGHT (DEFAULT RURI PAPER) <-> DARK (PETROL OBSIDIAN) TOGGLE ================= */
@@ -470,7 +482,7 @@ function initEthicsLab() {
         particleCount: 90,
         spread: 70,
         origin: { y: 0.7 },
-        colors: ["#E63A3F", "#001E25", "#F5F0E9"],
+        colors: ["#E85D75", "#001E25", "#F5F0E9"],
       });
     }
   };
