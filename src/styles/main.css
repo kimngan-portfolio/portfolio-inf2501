@@ -308,22 +308,179 @@ p {
   transition: none !important;
 }
 
-.site-brand {
+/* From Uiverse.io by StealthWorm - https://uiverse.io/StealthWorm/spotty-horse-48
+   MIT License, Copyright (c) StealthWorm (thierry)
+   Adapted: borderless student brand link in COMPUTE obsidian + dusty-rose palette */
+.site-brand.brand-space {
+  position: relative;
   display: inline-flex;
+  justify-content: center;
   align-items: center;
-  min-width: 0;
-  flex: 0 1 auto;
+  width: auto;
+  max-width: min(52vw, 22rem);
+  height: 2.45rem;
+  padding: 0 0.95rem;
+  margin-left: -0.95rem;
   overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  flex: 0 1 auto;
+  min-width: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s ease;
 }
 
-.brand-name {
-  font-size: 0.94rem;
+.brand-space-stars-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color 0.45s ease, opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.brand-space .brand-name {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.04em;
   color: var(--ink);
+  text-shadow: 0 0 10px rgba(245, 245, 247, 0.28), 0 0 20px rgba(226, 140, 150, 0.25);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: text-shadow 0.35s ease, color 0.35s ease;
+}
+
+.brand-space-glow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.brand-space-circle {
+  display: block;
+  width: 60%;
+  height: 24px;
+  border-radius: 999px;
+  filter: blur(1.45rem);
+  animation: brandPulse 4s infinite;
+  opacity: 0.55;
+  transition: opacity 0.35s ease, background-color 0.35s ease;
+}
+
+.brand-space-circle:nth-of-type(1) {
+  background: rgba(226, 140, 150, 0.62);
+}
+
+.brand-space-circle:nth-of-type(2) {
+  background: rgba(243, 216, 199, 0.42);
+}
+
+.brand-space:hover {
+  transform: scale(1.04);
+}
+
+.brand-space:hover .brand-space-stars-wrap {
+  z-index: 1;
+  background-color: rgba(10, 10, 14, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.brand-space:hover .brand-name {
+  color: #f5f5f7;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.75), 0 0 18px rgba(226, 140, 150, 0.65);
+}
+
+.brand-space:hover .brand-space-circle {
+  opacity: 0.9;
+}
+
+.brand-space:active {
+  transform: scale(0.99);
+}
+
+.brand-space:active .brand-space-circle {
+  background: rgba(226, 140, 150, 0.85);
+}
+
+.brand-space-stars {
+  display: block;
+  position: relative;
+  background: transparent;
+  width: 200rem;
+  height: 200rem;
+}
+
+.brand-space-stars::after {
+  content: "";
+  position: absolute;
+  top: -10rem;
+  left: -100rem;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(rgba(248, 224, 228, 0.95) 1px, transparent 1%);
+  background-size: 44px 44px;
+  animation: brandStarRotate 90s linear infinite;
+}
+
+.brand-space-stars::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 170%;
+  height: 500%;
+  background-image: radial-gradient(rgba(226, 140, 150, 0.9) 1px, transparent 1%);
+  background-size: 44px 44px;
+  opacity: 0.55;
+  animation: brandStarRise 60s linear infinite;
+}
+
+@keyframes brandStarRise {
+  from { transform: translateY(0); }
+  to { transform: translateY(-135rem); }
+}
+
+@keyframes brandStarRotate {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0); }
+}
+
+@keyframes brandPulse {
+  0% {
+    transform: scale(0.78);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.02);
+    opacity: 0.82;
+  }
+  100% {
+    transform: scale(0.78);
+    opacity: 0.45;
+  }
+}
+
+:root[data-theme="light"] body:not(.has-dark-hero) .brand-space .brand-name {
+  text-shadow: none;
+}
+
+:root[data-theme="light"] body:not(.has-dark-hero) .brand-space:hover .brand-name {
+  color: #f5f5f7;
 }
 
 .header-right {
