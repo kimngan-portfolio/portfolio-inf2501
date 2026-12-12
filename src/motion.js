@@ -358,7 +358,7 @@ function initResponsiveNav() {
         const sr = submenu.getBoundingClientRect();
         let top = tr.bottom + 8;
         if (top + sr.height > window.innerHeight) top = Math.max(8, tr.top - sr.height - 8);
-        const left = Math.min(Math.max(8, tr.left), window.innerWidth - sr.width - 8);
+        const left = Math.min(Math.max(8, tr.right - sr.width), window.innerWidth - sr.width - 8);
         submenu.style.top = `${top}px`;
         submenu.style.left = `${left}px`;
       }
