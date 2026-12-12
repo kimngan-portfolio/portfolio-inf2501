@@ -332,25 +332,91 @@ p {
   gap: 0.85rem;
 }
 
-.theme-icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
+/* From Uiverse.io by Madflows - https://uiverse.io/Madflows/fresh-fireant-15
+   MIT License, Copyright (c) Madflows (Folarin Lawal) */
+.theme-switch-slot {
+  position: relative;
+  width: 56px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
 }
 
-.theme-icon-btn:hover {
-  border-color: var(--ink);
-  color: var(--ink);
-  transform: scale(1.04);
+.theme-toggle-switch {
+  position: relative;
+  width: 100px;
+  height: 50px;
+  flex-shrink: 0;
+  transform: scale(0.56);
+  transform-origin: center;
+  --light: #d8dbe0;
+  --dark: #28292c;
+  --link: rgb(27, 129, 112);
+  --link-hover: rgb(24, 94, 82);
+}
+
+.theme-switch-label {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 50px;
+  background-color: var(--dark);
+  border-radius: 25px;
+  cursor: pointer;
+  border: 3px solid var(--dark);
+}
+
+.theme-switch-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.theme-switch-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;
+  -webkit-transition: 0.3s;
+  transition: 0.3s;
+}
+
+.theme-switch-checkbox:checked ~ .theme-switch-slider {
+  background-color: var(--light);
+}
+
+.theme-switch-checkbox:focus-visible ~ .theme-switch-slider {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+}
+
+.theme-switch-slider::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  -webkit-box-shadow: inset 12px -4px 0px 0px var(--light);
+  box-shadow: inset 12px -4px 0px 0px var(--light);
+  background-color: var(--dark);
+  -webkit-transition: 0.3s;
+  transition: 0.3s;
+}
+
+.theme-switch-checkbox:checked ~ .theme-switch-slider::before {
+  -webkit-transform: translateX(50px);
+  -ms-transform: translateX(50px);
+  transform: translateX(50px);
+  background-color: var(--dark);
+  -webkit-box-shadow: none;
+  box-shadow: none;
 }
 
 /* Keep transparent header readable above dark hero even in light mode */
@@ -363,8 +429,7 @@ p {
 }
 
 :root[data-theme="light"] body.has-dark-hero .site-header .site-menu > li > a,
-:root[data-theme="light"] body.has-dark-hero .site-header .dropdown-trigger,
-:root[data-theme="light"] body.has-dark-hero .site-header .theme-icon-btn {
+:root[data-theme="light"] body.has-dark-hero .site-header .dropdown-trigger {
   color: rgba(245, 245, 247, 0.72);
   border-color: rgba(255, 255, 255, 0.24);
 }

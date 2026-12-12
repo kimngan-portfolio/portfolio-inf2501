@@ -146,30 +146,32 @@ export function initMotionSystem() {
   });
 }
 
-/* ================= 1-CLICK DARK <-> LIGHT TOGGLE (FOR WORD SCREENSHOTS) ================= */
+/* ================= 1-CLICK DARK <-> LIGHT TOGGLE (UIVERSE MOON/SUN SWITCH) ================= */
 function initThemeToggle() {
-  const btn = document.getElementById("theme-toggle");
+  const input = document.getElementById("theme-toggle");
   const root = document.documentElement;
-  if (!btn) return;
+  if (!input) return;
 
   const isLight = () => root.dataset.theme === "light";
-  const render = () => {
+  const sync = () => {
     const light = isLight();
-    btn.setAttribute("aria-pressed", String(light));
-    btn.setAttribute("title", light ? "Chuyển sang nền tối điện ảnh" : "Chuyển sang nền sáng để chụp báo cáo");
-    btn.innerHTML = light ? "☾" : "☀";
+    input.checked = light;
+    const label = input.closest("label");
+    if (label) {
+      label.setAttribute("title", light ? "Chuyển sang giao diện tối" : "Chuyển sang giao diện sáng");
+    }
   };
 
-  render();
+  sync();
 
-  btn.addEventListener("click", () => {
-    const next = isLight() ? "dark" : "light";
+  input.addEventListener("change", () => {
+    const next = input.checked ? "light" : "dark";
     root.dataset.theme = next;
     try {
       if (next === "dark") localStorage.removeItem("v0-theme");
       else localStorage.setItem("v0-theme", "light");
     } catch {}
-    render();
+    sync();
   });
 }
 
