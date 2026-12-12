@@ -5,10 +5,19 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const ARTWORK_URLS = [
+  "./assets/images/artist_3d.jpg",
+  "./assets/images/cover_bai1.jpg",
+  "./assets/images/cover_bai2.jpg",
+  "./assets/images/cover_bai3.jpg",
+  "./assets/images/cover_bai4.jpg",
+  "./assets/images/cover_bai5.jpg",
+];
+
 /**
- * Real PBR Sunlit Studio 3D Stage (Three.js + RoomEnvironment + GSAP ScrollTrigger)
- * - Full-page scroll-driven camera & exploded-view sculpture on index.html
- * - Dedicated chapter-specific sculptural 3D objects on projects, bai1..bai6, conclusion
+ * Sunlit 3D Floating Framed Artwork Pavilion (Three.js + RoomEnvironment + GSAP ScrollTrigger)
+ * - Hero: 6 real 3D framed artworks orbiting in a tilted architectural pavilion, unfolding on scroll
+ * - Subpages: clean architectural 3D museum displays tailored per page (zero balloon knots!)
  */
 export function initThreeStage(reducedMotion = false) {
   const canvas = document.getElementById("webgl-stage") || document.getElementById("chapter-webgl");
@@ -28,108 +37,133 @@ export function initThreeStage(reducedMotion = false) {
   }
 
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-
-  // Real studio PBR reflections on sunlit gallery paper
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environment = envTex;
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   const isHero = sceneMode === "hero-gallery";
-  const camera = new THREE.PerspectiveCamera(isHero ? 38 : 36, 1, 0.1, 100);
-  camera.position.set(isHero ? 0.8 : 0, 0, isHero ? 9.6 : 6.4);
+  const camera = new THREE.PerspectiveCamera(isHero ? 36 : 34, 1, 0.1, 100);
+  camera.position.set(0, 0.15, isHero ? 10.2 : 6.4);
 
-  // Soft gallery directional lighting
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xe8e2d5, 1.15);
-  scene.add(hemi);
-
-  const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.8);
-  keyLight.position.set(5, 7, 6);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xeae5db, 1.25));
+  const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.5);
+  keyLight.position.set(5, 8, 7);
   scene.add(keyLight);
 
-  const warmRim = new THREE.DirectionalLight(0xc94a38, 1.15);
-  warmRim.position.set(-6, -3, 4);
-  scene.add(warmRim);
+  const rimLight = new THREE.DirectionalLight(0xc94a38, 0.8);
+  rimLight.position.set(-6, -2, 5);
+  scene.add(rimLight);
 
-  // Shared luxury physical materials (sculpted frosted stone-glass + warm vermilion refraction)
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xe6e0d5,
-    roughness: 0.18,
-    metalness: 0.12,
-    transmission: 0.55,
-    thickness: 1.6,
-    ior: 1.48,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-    attenuationColor: new THREE.Color(0xc94a38),
-    attenuationDistance: 2.6,
+  const loader = new THREE.TextureLoader();
+
+  const frameMat = new THREE.MeshStandardMaterial({
+    color: 0x161614,
+    roughness: 0.35,
+    metalness: 0.45,
   });
 
-  const porcelainMat = new THREE.MeshStandardMaterial({
-    color: 0xf4f1ea,
-    roughness: 0.34,
-    metalness: 0.06,
-  });
-
-  const charcoalMat = new THREE.MeshStandardMaterial({
-    color: 0x1b1b19,
-    roughness: 0.38,
-    metalness: 0.52,
+  const backMat = new THREE.MeshStandardMaterial({
+    color: 0xeae5dc,
+    roughness: 0.65,
+    metalness: 0.05,
   });
 
   const vermilionMat = new THREE.MeshStandardMaterial({
     color: 0xc94a38,
     roughness: 0.32,
-    metalness: 0.12,
+    metalness: 0.18,
+  });
+
+  const glassMat = new THREE.MeshPhysicalMaterial({
+    color: 0xe6e1d8,
+    roughness: 0.18,
+    metalness: 0.1,
+    transmission: 0.55,
+    thickness: 1.2,
+    ior: 1.46,
+    clearcoat: 1.0,
   });
 
   const root = new THREE.Group();
   scene.add(root);
 
-  const satellites = [];
-  let ringMesh = null;
-  let coreMesh = null;
+  const carouselGroup = new THREE.Group();
+  const frameNodes = [];
+  let guideRing = null;
+
+  const createFramedCanvas = (imgUrl, width, height) => {
+    const tex = loader.load(imgUrl);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+
+    const frontMat = new THREE.MeshStandardMaterial({
+      map: tex,
+      roughness: 0.42,
+      metalness: 0.04,
+    });
+
+    const holder = new THREE.Group();
+
+    // Crisp double-sided museum frame box (artwork visible from all 360° angles — zero blank backs!)
+    const box = new THREE.Mesh(
+      new THREE.BoxGeometry(width, height, 0.05),
+      [frameMat, frameMat, frameMat, frameMat, frontMat, frontMat]
+    );
+    holder.add(box);
+
+    // Razor-thin architectural border outline
+    const edges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(width + 0.04, height + 0.04, 0.065)),
+      new THREE.LineBasicMaterial({ color: 0x141413, transparent: true, opacity: 0.32 })
+    );
+    holder.add(edges);
+
+    return holder;
+  };
 
   if (isHero) {
-    // Main translucent frosted-glass architectural ribbon
-    coreMesh = new THREE.Mesh(new THREE.TorusKnotGeometry(1.52, 0.36, 160, 28, 2, 3), glassMat);
-    coreMesh.position.set(2.55, 0.05, 0);
-    root.add(coreMesh);
+    // Architectural tilted gallery carousel positioned cleanly in open right half (zero overlap with headline)
+    carouselGroup.position.set(2.85, -0.05, -0.8);
+    carouselGroup.rotation.set(0.16, -0.25, -0.04);
+    root.add(carouselGroup);
 
-    // Sculpted editorial vermilion halo ring
-    ringMesh = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.032, 24, 140), vermilionMat);
-    ringMesh.position.copy(coreMesh.position);
-    ringMesh.rotation.set(Math.PI * 0.34, Math.PI * 0.18, 0);
-    root.add(ringMesh);
+    const radius = 1.95;
+    ARTWORK_URLS.forEach((url, i) => {
+      const angle = (i / ARTWORK_URLS.length) * Math.PI * 2;
+      const isPortrait = i === 0;
+      const card = createFramedCanvas(url, isPortrait ? 1.08 : 1.38, isPortrait ? 1.42 : 0.92);
+      const yOff = Math.sin(angle * 2) * 0.28;
+      card.position.set(Math.cos(angle) * radius, yOff, Math.sin(angle) * radius);
+      card.lookAt(0, yOff, 0);
+      card.rotateY(Math.PI);
+      carouselGroup.add(card);
+      frameNodes.push({ card, angle, baseY: yOff });
+    });
 
-    // Secondary fine charcoal architectural ring
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.98, 0.015, 16, 120), charcoalMat);
-    ring2.position.copy(coreMesh.position);
-    ring2.rotation.set(-Math.PI * 0.25, Math.PI * 0.22, 0);
-    root.add(ring2);
-    satellites.push({ mesh: ring2, base: ring2.position.clone(), explode: new THREE.Vector3(-0.6, 0.4, -0.5) });
+    // Razor-thin vermilion exhibition guide ring
+    guideRing = new THREE.Mesh(new THREE.TorusGeometry(radius + 0.28, 0.012, 16, 140), vermilionMat);
+    guideRing.rotation.x = Math.PI / 2;
+    carouselGroup.add(guideRing);
 
-    // Floating ceramic & charcoal gallery objects (for scroll exploded-view)
-    const defs = [
-      { geo: new THREE.IcosahedronGeometry(0.42, 1), mat: porcelainMat, pos: [-0.8, 1.9, -0.4], ex: [-2.4, 2.3, 0.6] },
-      { geo: new THREE.OctahedronGeometry(0.36, 0), mat: vermilionMat, pos: [4.4, 1.55, -0.8], ex: [5.4, 2.1, -0.3] },
-      { geo: new THREE.SphereGeometry(0.34, 32, 32), mat: charcoalMat, pos: [4.2, -1.75, 0.2], ex: [5.1, -2.2, 0.9] },
-      { geo: new THREE.TorusGeometry(0.45, 0.11, 20, 48), mat: porcelainMat, pos: [-0.4, -1.85, -0.6], ex: [-1.8, -2.4, 0.4] },
-    ];
-    for (const d of defs) {
-      const m = new THREE.Mesh(d.geo, d.mat);
-      m.position.set(...d.pos);
-      m.userData = { phase: Math.random() * Math.PI * 2, baseY: d.pos[1] };
-      root.add(m);
-      satellites.push({ mesh: m, base: new THREE.Vector3(...d.pos), explode: new THREE.Vector3(...d.ex) });
-    }
+    const outerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(radius + 0.52, 0.007, 12, 140),
+      frameMat
+    );
+    outerRing.rotation.set(Math.PI / 2 + 0.16, 0.12, 0);
+    carouselGroup.add(outerRing);
   } else {
-    // Distinct per-page 3D gallery sculpture for subpages (Projects, Bai 1..6, Conclusion)
-    coreMesh = buildChapterSculpture(sceneMode, { glassMat, porcelainMat, charcoalMat, vermilionMat });
-    root.add(coreMesh);
+    const piece = buildChapterPiece(sceneMode, {
+      frameMat,
+      backMat,
+      vermilionMat,
+      glassMat,
+      createFramedCanvas,
+    });
+    carouselGroup.add(piece);
+    root.add(carouselGroup);
   }
 
   const host = isHero ? window : canvas.parentElement;
@@ -149,7 +183,7 @@ export function initThreeStage(reducedMotion = false) {
     return { renderer, scene, camera };
   }
 
-  // GSAP Scroll-Driven 3D Choreography on Homepage (per 3d-web-experience + gsap-scrolltrigger)
+  // Scroll-Driven 3D Gallery Choreography on index.html
   if (isHero) {
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -160,26 +194,14 @@ export function initThreeStage(reducedMotion = false) {
       },
     });
 
-    // Act I -> Act II: Orbit camera smoothly & shift sculpture gracefully to left whitespace
-    tl.to(camera.position, { x: -1.4, y: 0.2, z: 8.4, duration: 1, ease: "none" }, 0)
-      .to(coreMesh.position, { x: -1.65, y: 0.25, duration: 1, ease: "none" }, 0)
-      .to(ringMesh.position, { x: -1.65, y: 0.25, duration: 1, ease: "none" }, 0)
-      .to(coreMesh.rotation, { y: Math.PI * 1.1, x: 0.45, duration: 1, ease: "none" }, 0);
+    // Act I -> Act II: Smoothly rotate & glide pavilion gently into background depth
+    tl.to(carouselGroup.rotation, { y: Math.PI * 1.15, x: 0.05, duration: 1, ease: "none" }, 0)
+      .to(carouselGroup.position, { x: -1.8, z: -2.2, duration: 1, ease: "none" }, 0)
+      .to(canvas, { opacity: 0.22, duration: 0.85, ease: "none" }, 0.25);
 
-    // Act II -> Act III: Exploded-view expansion in 3D space
-    tl.to(camera.position, { x: 0.4, y: -0.25, z: 10.6, duration: 1, ease: "none" }, 1)
-      .to(coreMesh.position, { x: 0.2, y: 0, duration: 1, ease: "none" }, 1)
-      .to(ringMesh.position, { x: 0.2, y: 0, duration: 1, ease: "none" }, 1)
-      .to(ringMesh.scale, { x: 1.32, y: 1.32, z: 1.32, duration: 1, ease: "none" }, 1)
-      .to(coreMesh.rotation, { y: Math.PI * 2.2, z: 0.4, duration: 1, ease: "none" }, 1);
-
-    for (const s of satellites) {
-      tl.to(s.mesh.position, { x: s.explode.x, y: s.explode.y, z: s.explode.z, duration: 1, ease: "none" }, 1);
-    }
-
-    // Act IV+: Soften 3D backdrop behind horizontal gallery & reading spotlight
-    tl.to(canvas, { opacity: 0.22, duration: 0.6, ease: "none" }, 2)
-      .to(camera.position, { x: 0, y: 0.4, z: 12.2, duration: 1.4, ease: "none" }, 2);
+    // Act II -> Act IV: Gentle architectural rotation in background while keeping text razor-clean
+    tl.to(carouselGroup.rotation, { y: Math.PI * 2.4, duration: 2, ease: "none" }, 1)
+      .to(canvas, { opacity: 0.08, duration: 1, ease: "none" }, 1.2);
   }
 
   let pointerX = 0;
@@ -193,7 +215,6 @@ export function initThreeStage(reducedMotion = false) {
     { passive: true }
   );
 
-  // Auto-pause off-screen subpage canvases for 60fps
   let isVisible = true;
   if (!isHero && "IntersectionObserver" in window) {
     new IntersectionObserver(
@@ -208,25 +229,16 @@ export function initThreeStage(reducedMotion = false) {
   const animate = () => {
     requestAnimationFrame(animate);
     if (!isVisible) return;
-    t += 0.01;
+    t += 0.008;
 
-    if (coreMesh) {
-      coreMesh.rotation.y += isHero ? 0.0022 : 0.006;
-      coreMesh.rotation.x += isHero ? 0.0012 : 0.003;
-    }
-    if (ringMesh) {
-      ringMesh.rotation.z -= 0.003;
+    carouselGroup.rotation.y += isHero ? 0.0026 : 0.0055;
+
+    for (const n of frameNodes) {
+      n.card.position.y = n.baseY + Math.sin(t * 1.4 + n.angle) * 0.09;
     }
 
-    root.rotation.y += (pointerX * 0.22 - root.rotation.y) * 0.045;
-    root.rotation.x += (pointerY * 0.14 - root.rotation.x) * 0.045;
-
-    for (const s of satellites) {
-      if (s.mesh.userData?.phase !== undefined) {
-        s.mesh.rotation.x += 0.005;
-        s.mesh.rotation.y += 0.007;
-      }
-    }
+    root.rotation.y += (pointerX * 0.16 - root.rotation.y) * 0.04;
+    root.rotation.x += (pointerY * 0.09 - root.rotation.x) * 0.04;
 
     renderer.render(scene, camera);
   };
@@ -235,83 +247,81 @@ export function initThreeStage(reducedMotion = false) {
   return { renderer, scene, camera };
 }
 
-function buildChapterSculpture(mode, mats) {
+function buildChapterPiece(mode, { frameMat, backMat, vermilionMat, glassMat, createFramedCanvas }) {
   const g = new THREE.Group();
 
   switch (mode) {
+    case "projects":
+    case "conclusion": {
+      // Sleek 3-frame floating triangular museum exhibition stand
+      const imgs = [
+        "./assets/images/cover_bai1.jpg",
+        "./assets/images/cover_bai3.jpg",
+        "./assets/images/cover_bai5.jpg",
+      ];
+      imgs.forEach((u, i) => {
+        const a = (i / 3) * Math.PI * 2;
+        const f = createFramedCanvas(u, 1.75, 1.15);
+        f.position.set(Math.cos(a) * 1.3, 0, Math.sin(a) * 1.3);
+        f.lookAt(0, 0, 0);
+        f.rotateY(Math.PI);
+        g.add(f);
+      });
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.016, 16, 100), vermilionMat);
+      ring.rotation.x = Math.PI / 2;
+      g.add(ring);
+      break;
+    }
     case "chapter-1": {
-      // Stacked frosted glass archival folder plates
-      for (let i = -1; i <= 1; i++) {
-        const plate = new THREE.Mesh(
-          new THREE.BoxGeometry(2.1, 1.45, 0.14),
-          i === 0 ? mats.glassMat : i === -1 ? mats.porcelainMat : mats.charcoalMat
-        );
-        plate.position.set(i * 0.28, i * 0.14, i * 0.42);
-        plate.rotation.y = -0.35;
-        g.add(plate);
-      }
-      const tab = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.22, 0.16), mats.vermilionMat);
-      tab.position.set(-0.6, 0.85, 0);
-      tab.rotation.y = -0.35;
-      g.add(tab);
+      const f = createFramedCanvas("./assets/images/cover_bai1.jpg", 2.35, 1.52);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(2.35, 1.52, 0.04), backMat);
+      back.position.set(-0.22, -0.16, -0.25);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.12, 0.08), vermilionMat);
+      bar.position.set(-0.75, 0.88, 0.02);
+      g.add(f, back, bar);
       break;
     }
     case "chapter-2": {
-      // Optical crystal lens + academic stone slab
-      const lensRim = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.12, 24, 96), mats.charcoalMat);
-      const lensGlass = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.18, 48), mats.glassMat);
-      lensGlass.rotation.x = Math.PI / 2;
-      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.26, 32, 32), mats.vermilionMat);
-      dot.position.set(1.35, -1.0, 0.3);
-      g.add(lensRim, lensGlass, dot);
+      const f = createFramedCanvas("./assets/images/cover_bai2.jpg", 2.25, 1.46);
+      const lensRim = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.045, 20, 80), vermilionMat);
+      lensRim.position.set(0.85, 0.35, 0.35);
+      g.add(f, lensRim);
       break;
     }
     case "chapter-3": {
-      // Faceted glass prism + floating origami octahedron (Prompt -> Creative spark)
-      const octa = new THREE.Mesh(new THREE.OctahedronGeometry(1.25, 0), mats.glassMat);
-      const inner = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), mats.vermilionMat);
-      const orbit = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.03, 16, 96), mats.charcoalMat);
-      orbit.rotation.set(1.1, 0.4, 0);
-      g.add(octa, inner, orbit);
+      const f = createFramedCanvas("./assets/images/cover_bai3.jpg", 2.25, 1.46);
+      const prism = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), glassMat);
+      prism.position.set(-1.15, 0.55, 0.35);
+      g.add(f, prism);
       break;
     }
     case "chapter-4": {
-      // Three interlocking collaboration rings
-      const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.14, 24, 80), mats.porcelainMat);
-      const r2 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.14, 24, 80), mats.charcoalMat);
-      const r3 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.14, 24, 80), mats.vermilionMat);
-      r1.position.x = -0.65;
-      r2.rotation.y = Math.PI / 2;
-      r3.position.x = 0.65;
-      r3.rotation.x = Math.PI / 3;
-      g.add(r1, r2, r3);
+      const f = createFramedCanvas("./assets/images/cover_bai4.jpg", 2.25, 1.46);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.02, 16, 96), vermilionMat);
+      ring.rotation.set(1.2, 0.3, 0);
+      g.add(f, ring);
       break;
     }
     case "chapter-5": {
-      // Sculptural creative prism + porcelain torus
-      const prism = new THREE.Mesh(new THREE.ConeGeometry(1.25, 2.0, 3), mats.glassMat);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.08, 20, 96), mats.vermilionMat);
-      ring.rotation.x = 1.25;
-      g.add(prism, ring);
+      const f = createFramedCanvas("./assets/images/cover_bai5.jpg", 2.25, 1.46);
+      const prism = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.78, 3), vermilionMat);
+      prism.position.set(1.18, -0.42, 0.35);
+      g.add(f, prism);
       break;
     }
     case "chapter-6": {
-      // Balanced translucent sphere inside architectural vermilion & charcoal gimbals (Ethics & Balance)
-      const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.95, 48, 48), mats.glassMat);
-      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0), mats.vermilionMat);
-      const g1 = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.04, 16, 100), mats.charcoalMat);
-      const g2 = new THREE.Mesh(new THREE.TorusGeometry(1.82, 0.03, 16, 100), mats.vermilionMat);
+      const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.82, 48, 48), glassMat);
+      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.36, 0), vermilionMat);
+      const g1 = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.03, 16, 100), frameMat);
+      const g2 = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.025, 16, 100), vermilionMat);
       g1.rotation.set(0.7, 0.4, 0);
       g2.rotation.set(-0.6, 0.9, 0);
       g.add(sphere, core, g1, g2);
       break;
     }
     default: {
-      // Projects / Conclusion sculptural knot
-      const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.15, 0.3, 128, 24), mats.glassMat);
-      const halo = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.03, 16, 96), mats.vermilionMat);
-      halo.rotation.set(1.1, 0.3, 0);
-      g.add(knot, halo);
+      const f = createFramedCanvas("./assets/images/artist_3d.jpg", 1.5, 2.0);
+      g.add(f);
       break;
     }
   }
