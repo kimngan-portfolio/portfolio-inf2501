@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 6: AI có trách nhiệm — Portfolio INF2501</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">
+        <img src="assets/images/logo_nuae.png" alt="Logo Trường ĐH Sư phạm Nghệ thuật Trung ương" width="30" height="28" />
+        <span class="brand-text">
+          <span class="brand-name" data-student="hoTen">[Điền họ và tên sinh viên]</span>
+          <span class="brand-sub">NUAE · INF2501 · 2026</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span>Mục lục</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Giới thiệu</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="projects-submenu" popovertarget="projects-submenu">
+              <span>Dự án</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul id="projects-submenu" class="dropdown-list">
+              <li><a href="projects.html"><span class="plate-num-tag">00</span>Tổng quan Dự án (6 bài)</a></li>
+              <li><a href="bai1.html"><span class="plate-num-tag">01</span>Bài 1: Tệp tin và thư mục</a></li>
+              <li><a href="bai2.html"><span class="plate-num-tag">02</span>Bài 2: Tìm kiếm học thuật</a></li>
+              <li><a href="bai3.html"><span class="plate-num-tag">03</span>Bài 3: Viết Prompt hiệu quả</a></li>
+              <li><a href="bai4.html"><span class="plate-num-tag">04</span>Bài 4: Hợp tác trực tuyến</a></li>
+              <li><a href="bai5.html"><span class="plate-num-tag">05</span>Bài 5: Sáng tạo nội dung số</a></li>
+              <li><a href="bai6.html" aria-current="page"><span class="plate-num-tag">06</span>Bài 6: AI có trách nhiệm</a></li>
+            </ul>
+          </li>
+          <li><a href="conclusion.html">Tổng kết</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="chapter-banner">
+      <div class="container chapter-banner-grid">
+        <div>
+          <p class="breadcrumb"><a href="projects.html">Dự án</a> / Chương 6: An toàn và liêm chính học thuật trong môi trường số</p>
+          <h1 data-split>Bài tập 6 (Mục 6.4): Sử dụng AI có trách nhiệm trong học tập &amp; nghiên cứu</h1>
+          <p class="lead">Nghiên cứu chính sách đại học, thực hành đối chiếu đa nguồn, bộ 5 nguyên tắc cá nhân, Poster Infographic và bài kiểm tra tương tác.</p>
+        </div>
+        <div class="chapter-canvas-box" aria-hidden="true">
+          <canvas id="chapter-webgl" data-scene="chapter-6"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <div class="container case-layout">
+      <aside class="case-rail" aria-label="Thông tin bài tập">
+        <div class="rail-title">Hồ sơ bài tập</div>
+        <div class="rail-meta">
+          <div><span>Trọng số</span><strong>0,5 / 4,0 điểm</strong></div>
+          <div><span>Trạng thái</span><strong style="color:var(--accent);">Đã hoàn thiện 100%</strong></div>
+          <div><span>Công cụ</span><strong>ChatGPT (GPT-4o) + Thiết kế Poster</strong></div>
+        </div>
+        <ul class="rail-toc">
+          <li><a href="#muc-tieu">a. Mục tiêu bài tập</a></li>
+          <li><a href="#qua-trinh">b. Quá trình thực hiện</a></li>
+          <li><a href="#san-pham">c. Sản phẩm &amp; Infographic</a></li>
+          <li><a href="#ethics-lab">Kiểm tra tương tác</a></li>
+        </ul>
+      </aside>
+
+      <div class="case-content">
+        <article id="muc-tieu" class="case-card" data-reveal>
+          <h2>a. Mục tiêu bài tập</h2>
+          <p>
+            Phát triển kỹ năng sử dụng trí tuệ nhân tạo (AI) có trách nhiệm và đạo đức trong học tập, nghiên cứu:
+            hiểu rõ chính sách liêm chính học thuật của các trường đại học, phân biệt ranh giới giữa hỗ trợ hợp lý và gian lận,
+            trích dẫn AI minh bạch theo chuẩn APA 7th và xây dựng bộ nguyên tắc cá nhân kèm poster Infographic trực quan.
+          </p>
+        </article>
+
+        <article id="qua-trinh" class="case-card" data-reveal>
+          <h2>b. Tóm tắt quá trình thực hiện</h2>
+          <p>
+            Quá trình thực hiện gồm 4 bước chính: (1) Tổng hợp và đối chiếu quy định sử dụng AI của Đại học Quốc gia Hà Nội (QĐ 3499/QĐ-ĐHQGHN),
+            Đại học Kinh tế Quốc dân (NEU) và quy định học phần INF2501 tại Trường ĐH Sư phạm Nghệ thuật Trung ương;
+            (2) Thử nghiệm đặt 2 vòng Prompt với ChatGPT (GPT-4o) cho đề tài bảo tồn di sản nghệ thuật truyền thống Việt Nam, phát hiện lỗi "ảo giác trích dẫn" và tự đối chiếu lại trên Google Scholar;
+            (3) Phân tích các vấn đề đạo đức về bản quyền và nguy cơ lệ thuộc tư duy;
+            (4) Đúc kết 5 nguyên tắc cá nhân và thiết kế Poster Infographic minh họa.
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>Khai báo sử dụng AI minh bạch (APA 7th):</strong> OpenAI. (2026). <em>ChatGPT</em> (Phiên bản GPT-4o) [Mô hình ngôn ngữ lớn]. https://chat.openai.com.
+            Công cụ chỉ hỗ trợ gợi ý khung 3 luận điểm thử nghiệm; toàn bộ dẫn chứng đối chiếu, nhận xét phản biện và thiết kế Infographic đều do sinh viên tự kiểm chứng và biên tập.
+          </p>
+        </article>
+
+        <article id="san-pham" class="case-card" data-reveal>
+          <h2>c. Sản phẩm cuối cùng</h2>
+
+          <h3>1. Poster Infographic &amp; Báo cáo PDF hoàn chỉnh</h3>
+          <div class="figure-frame">
+            <button
+              class="zoom-trigger"
+              type="button"
+              data-cursor="PHÓNG TO"
+              data-lightbox-src="assets/images/infographic_ai_co_trach_nhiem.png"
+              data-lightbox-alt="Poster Infographic 5 nguyên tắc sử dụng AI có trách nhiệm trong học thuật"
+              data-lightbox-caption="Hình 1. Poster Infographic: Sử dụng AI có trách nhiệm trong học thuật (INF2501)"
+            >
+              <img src="assets/images/infographic_ai_co_trach_nhiem.png" alt="Poster Infographic 5 nguyên tắc sử dụng AI có trách nhiệm trong học thuật" />
+            </button>
+            <div class="figure-caption">
+              <span>Bấm vào ảnh để mở xem toàn màn hình (Lightbox).</span>
+              <a class="btn-secondary" href="assets/BaoCao_Bai6_Chot_5Trang.pdf" target="_blank" rel="noopener">Mở báo cáo PDF (5 trang) ↗</a>
+            </div>
+          </div>
+
+          <h3>2. Ranh giới giữa hỗ trợ hợp lý và gian lận học thuật</h3>
+          <div class="compare-grid">
+            <div class="compare-box allow">
+              <h3>Hỗ trợ hợp lý (Được phép)</h3>
+              <ul>
+                <li>Gợi ý khung dàn ý, từ khóa tra cứu tài liệu gốc.</li>
+                <li>Giải thích khái niệm khó, rà soát lỗi chính tả và diễn đạt.</li>
+                <li>Khai báo rõ tên công cụ, phiên bản và phạm vi hỗ trợ.</li>
+              </ul>
+            </div>
+            <div class="compare-box forbid">
+              <h3>Gian lận học thuật (Nghiêm cấm)</h3>
+              <ul>
+                <li>Sao chép nguyên văn bài viết AI làm bài nộp cá nhân.</li>
+                <li>Dùng trích dẫn bịa đặt từ AI mà không kiểm chứng nguồn gốc.</li>
+                <li>Nhờ AI viết thay phần cảm nhận cá nhân hoặc che giấu việc dùng AI.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>3. Bộ 05 nguyên tắc cá nhân về sử dụng AI có trách nhiệm</h3>
+          <div class="principles-grid">
+            <div class="principle-tile"><div class="p-num">01</div><h3>Minh bạch &amp; Trung thực</h3><p>Khai báo đầy đủ công cụ, phiên bản và phạm vi hỗ trợ theo chuẩn APA 7th.</p></div>
+            <div class="principle-tile"><div class="p-num">02</div><h3>Chủ động tư duy độc lập</h3><p>Tự lập dàn ý và viết phần cảm nhận, chỉ dùng AI làm trợ lý gợi mở.</p></div>
+            <div class="principle-tile"><div class="p-num">03</div><h3>Kiểm chứng thông tin</h3><p>Đối chiếu mọi số liệu, trích dẫn trên Google Scholar để tránh lỗi ảo giác.</p></div>
+            <div class="principle-tile"><div class="p-num">04</div><h3>Bảo vệ dữ liệu cá nhân</h3><p>Không nhập thông tin nhạy cảm hay tài liệu nội bộ lên AI công cộng.</p></div>
+            <div class="principle-tile p5"><div class="p-num">05</div><h3>Tôn trọng bản quyền &amp; liêm chính nghệ thuật</h3><p>Không sao chép phong cách hay tác phẩm trái phép; gìn giữ tính nguyên bản của người sáng tạo.</p></div>
+          </div>
+
+          <section id="ethics-lab" class="ethics-lab" aria-labelledby="ethics-heading">
+            <div class="ethics-head">
+              <div>
+                <h3 id="ethics-heading" style="margin:0;">Kiểm tra nhanh: Phân biệt tình huống dùng AI</h3>
+                <p style="margin:0.25rem 0 0; font-size:0.9rem;">Chọn đúng cả 5/5 tình huống để kiểm chứng hiểu biết về liêm chính học thuật.</p>
+              </div>
+              <span id="ethics-score" class="ethics-score">Điểm: 0 / 5</span>
+            </div>
+            <div class="ethics-progress-track"><div id="ethics-progress-fill" class="ethics-progress-fill"></div></div>
+
+            <div class="scenario-list">
+              <div class="scenario-item" data-answer="hop-ly" data-reason="Dùng AI gợi ý khung ý và tự viết lại kèm khai báo minh bạch là hỗ trợ hợp lý.">
+                <strong>Tình huống 1:</strong> Nhờ AI gợi ý 3 hướng tiếp cận đề tài, sau đó tự tìm tài liệu trên Google Scholar, tự viết bài và ghi chú rõ công cụ AI đã dùng.
+                <div class="scenario-actions">
+                  <button class="choice-btn" type="button" data-choice="hop-ly">Hỗ trợ hợp lý</button>
+                  <button class="choice-btn" type="button" data-choice="gian-lan">Gian lận học thuật</button>
+                </div>
+                <p class="scenario-feedback" hidden></p>
+              </div>
+
+              <div class="scenario-item" data-answer="gian-lan" data-reason="Trích dẫn do AI tạo ra rất dễ bị bịa đặt (hallucination); không tự kiểm chứng là vi phạm chuẩn học thuật.">
+                <strong>Tình huống 2:</strong> Chép 5 tài liệu tham khảo mà ChatGPT liệt kê vào cuối tiểu luận mà không mở kiểm tra xem các bài báo đó có tồn tại thật không.
+                <div class="scenario-actions">
+                  <button class="choice-btn" type="button" data-choice="hop-ly">Hỗ trợ hợp lý</button>
+                  <button class="choice-btn" type="button" data-choice="gian-lan">Gian lận học thuật</button>
+                </div>
+                <p class="scenario-feedback" hidden></p>
+              </div>
+
+              <div class="scenario-item" data-answer="gian-lan" data-reason="Theo quy định học phần INF2501, phần cảm nhận và tự đánh giá bắt buộc do sinh viên tự viết.">
+                <strong>Tình huống 3:</strong> Nhờ AI viết trọn vẹn trang Tổng kết cảm nhận cá nhân của Portfolio rồi nộp nguyên văn không chỉnh sửa.
+                <div class="scenario-actions">
+                  <button class="choice-btn" type="button" data-choice="hop-ly">Hỗ trợ hợp lý</button>
+                  <button class="choice-btn" type="button" data-choice="gian-lan">Gian lận học thuật</button>
+                </div>
+                <p class="scenario-feedback" hidden></p>
+              </div>
+
+              <div class="scenario-item" data-answer="hop-ly" data-reason="Soát chính tả và ngữ pháp trên văn bản do chính mình viết không làm mất quyền tác giả của người học.">
+                <strong>Tình huống 4:</strong> Tự viết hoàn chỉnh bài báo cáo 5 trang rồi nhờ AI rà soát lỗi chính tả, câu lặp từ và tự quyết định sửa hay giữ từng câu.
+                <div class="scenario-actions">
+                  <button class="choice-btn" type="button" data-choice="hop-ly">Hỗ trợ hợp lý</button>
+                  <button class="choice-btn" type="button" data-choice="gian-lan">Gian lận học thuật</button>
+                </div>
+                <p class="scenario-feedback" hidden></p>
+              </div>
+
+              <div class="scenario-item" data-answer="gian-lan" data-reason="Tải dữ liệu cá nhân nhạy cảm lên công cụ AI công cộng vi phạm nguyên tắc bảo mật và quyền riêng tư.">
+                <strong>Tình huống 5:</strong> Dán bảng danh sách lớp có số CCCD, số điện thoại và địa chỉ nhà của bạn học lên AI công cộng để nhờ tổng hợp nhanh.
+                <div class="scenario-actions">
+                  <button class="choice-btn" type="button" data-choice="hop-ly">Hỗ trợ hợp lý</button>
+                  <button class="choice-btn" type="button" data-choice="gian-lan">Gian lận học thuật</button>
+                </div>
+                <p class="scenario-feedback" hidden></p>
+              </div>
+            </div>
+
+            <div style="margin-top:1.1rem;">
+              <button id="ethics-reset" class="btn-secondary" type="button">Làm lại bài kiểm tra</button>
+            </div>
+          </section>
+        </article>
+
+        <nav class="case-nav" aria-label="Điều hướng giữa các bài tập">
+          <a class="btn-secondary" href="bai5.html">← Bài 5: Sáng tạo nội dung số</a>
+          <a class="btn-primary" href="conclusion.html">Trang Tổng kết (Conclusion) →</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <h1 id="lightbox-caption" class="lightbox-caption"></h1>
+      <form method="dialog">
+        <button class="lightbox-close" value="close" autofocus>Đóng</button>
+      </form>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong><span data-student="hoTen">[Điền họ và tên sinh viên]</span></strong> — MSSV: <span data-student="maSV">[Điền mã sinh viên]</span> — Lớp: <span data-student="lop">[Điền lớp]</span></p>
+      <p>Học phần: <span data-student="hocPhan">Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</span></p>
+    </div>
+  </footer>
+</body>
+</html>

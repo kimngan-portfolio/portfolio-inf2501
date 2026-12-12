@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dự án học phần — Portfolio INF2501</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">
+        <img src="assets/images/logo_nuae.png" alt="Logo Trường ĐH Sư phạm Nghệ thuật Trung ương" width="30" height="28" />
+        <span class="brand-text">
+          <span class="brand-name" data-student="hoTen">[Điền họ và tên sinh viên]</span>
+          <span class="brand-sub">NUAE · INF2501 · 2026</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span>Mục lục</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Giới thiệu</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="projects-submenu" popovertarget="projects-submenu">
+              <span>Dự án</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul id="projects-submenu" class="dropdown-list">
+              <li><a href="projects.html" aria-current="page"><span class="plate-num-tag">00</span>Tổng quan Dự án (6 bài)</a></li>
+              <li><a href="bai1.html"><span class="plate-num-tag">01</span>Bài 1: Tệp tin và thư mục</a></li>
+              <li><a href="bai2.html"><span class="plate-num-tag">02</span>Bài 2: Tìm kiếm học thuật</a></li>
+              <li><a href="bai3.html"><span class="plate-num-tag">03</span>Bài 3: Viết Prompt hiệu quả</a></li>
+              <li><a href="bai4.html"><span class="plate-num-tag">04</span>Bài 4: Hợp tác trực tuyến</a></li>
+              <li><a href="bai5.html"><span class="plate-num-tag">05</span>Bài 5: Sáng tạo nội dung số</a></li>
+              <li><a href="bai6.html"><span class="plate-num-tag">06</span>Bài 6: AI có trách nhiệm</a></li>
+            </ul>
+          </li>
+          <li><a href="conclusion.html">Tổng kết</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="chapter-banner">
+      <div class="container chapter-banner-grid">
+        <div>
+          <p class="breadcrumb"><a href="index.html">Giới thiệu</a> / Danh mục Dự án</p>
+          <h1 data-split>Dự án học phần <em class="italic-accent">INF2501</em></h1>
+          <p class="lead">Tổng hợp 06 bài tập thực hành từ Chương 1 đến Chương 6. Mỗi bài được biên tập thành trang độc lập gồm mục tiêu, quá trình thực hiện và sản phẩm cuối cùng.</p>
+        </div>
+        <div class="chapter-canvas-box" aria-hidden="true">
+          <canvas id="chapter-webgl" data-scene="projects"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad container" aria-label="Danh sách 06 bài tập">
+      <div class="filter-bar" role="group" aria-label="Lọc dự án theo nhóm kỹ năng (GSAP Flip)">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tất cả (6)</button>
+        <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Nền tảng &amp; Dữ liệu</button>
+        <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; Sáng tạo</button>
+        <button class="filter-btn" type="button" data-filter="collab" aria-pressed="false">Hợp tác &amp; Đạo đức</button>
+      </div>
+
+      <div class="gallery-grid two-col">
+        <article class="plate-card" data-category="data" data-cursor="MỞ BÀI 01">
+          <div class="plate-visual"><img src="assets/images/cover_bai1.jpg" alt="Minh họa 3D Bài 1" loading="lazy" /></div>
+          <div class="plate-body">
+            <div class="plate-meta"><span>Chương 1 · Mục 1.4 · 0,5 đ</span><span class="status-badge status-pending">Chờ cập nhật bài SV</span></div>
+            <h3>Bài 1: Thao tác cơ bản với tệp tin và thư mục</h3>
+            <p>Thiết lập cấu trúc thư mục học tập khoa học và quy tắc đặt tên tệp thống nhất kèm ảnh chụp minh họa.</p>
+            <a class="plate-link" href="bai1.html">Mở trang Bài 1</a>
+          </div>
+        </article>
+
+        <article class="plate-card" data-category="data" data-cursor="MỞ BÀI 02">
+          <div class="plate-visual"><img src="assets/images/cover_bai2.jpg" alt="Minh họa 3D Bài 2" loading="lazy" /></div>
+          <div class="plate-body">
+            <div class="plate-meta"><span>Chương 2 · Mục 2.4 · 0,75 đ</span><span class="status-badge status-pending">Chờ cập nhật bài SV</span></div>
+            <h3>Bài 2: Tìm kiếm và đánh giá thông tin học thuật</h3>
+            <p>Thực hành tìm kiếm bằng toán tử nâng cao trên Google Scholar và lập bảng đánh giá độ tin cậy nguồn tin.</p>
+            <a class="plate-link" href="bai2.html">Mở trang Bài 2</a>
+          </div>
+        </article>
+
+        <article class="plate-card" data-category="ai" data-cursor="MỞ BÀI 03">
+          <div class="plate-visual"><img src="assets/images/cover_bai3.jpg" alt="Minh họa 3D Bài 3" loading="lazy" /></div>
+          <div class="plate-body">
+            <div class="plate-meta"><span>Chương 3 · Mục 3.4 · 0,75 đ</span><span class="status-badge status-pending">Chờ cập nhật bài SV</span></div>
+            <h3>Bài 3: Viết Prompt hiệu quả cho tác vụ học tập</h3>
+            <p>So sánh giữa Prompt ban đầu và Prompt cải tiến cùng phân tích chất lượng đầu ra của công cụ AI.</p>
+            <a class="plate-link" href="bai3.html">Mở trang Bài 3</a>
+          </div>
+        </article>
+
+        <article class="plate-card" data-category="collab" data-cursor="MỞ BÀI 04">
+          <div class="plate-visual"><img src="assets/images/cover_bai4.jpg" alt="Minh họa 3D Bài 4" loading="lazy" /></div>
+          <div class="plate-body">
+            <div class="plate-meta"><span>Chương 4 · Mục 4.4 · 0,5 đ</span><span class="status-badge status-pending">Chờ cập nhật bài SV</span></div>
+            <h3>Bài 4: Sử dụng công cụ hợp tác trực tuyến</h3>
+            <p>Minh chứng sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp, phản hồi trực tuyến.</p>
+            <a class="plate-link" href="bai4.html">Mở trang Bài 4</a>
+          </div>
+        </article>
+
+        <article class="plate-card" data-category="ai" data-cursor="MỞ BÀI 05">
+          <div class="plate-visual"><img src="assets/images/cover_bai5.jpg" alt="Minh họa 3D Bài 5" loading="lazy" /></div>
+          <div class="plate-body">
+            <div class="plate-meta"><span>Chương 5 · Mục 5.4 · 1,0 đ</span><span class="status-badge status-pending">Chờ cập nhật bài SV</span></div>
+            <h3>Bài 5: Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung</h3>
+            <p>Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI.</p>
+            <a class="plate-link" href="bai5.html">Mở trang Bài 5</a>
+          </div>
+        </article>
+
+        <article class="plate-card" data-category="collab" data-cursor="MỞ BÀI 06">
+          <div class="plate-visual"><img src="assets/images/infographic_ai_co_trach_nhiem.png" alt="Infographic Bài 6" loading="lazy" /></div>
+          <div class="plate-body">
+            <div class="plate-meta"><span>Chương 6 · Mục 6.4 · 0,5 đ</span><span class="status-badge status-done">Hoàn thiện 100%</span></div>
+            <h3>Bài 6: Sử dụng AI có trách nhiệm trong học tập &amp; nghiên cứu</h3>
+            <p>Nghiên cứu chính sách đại học, 5 nguyên tắc cá nhân, Poster Infographic, PDF báo cáo và trắc nghiệm tương tác.</p>
+            <a class="plate-link" href="bai6.html">Xem chi tiết Bài 6</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <h1 id="lightbox-caption" class="lightbox-caption"></h1>
+      <form method="dialog">
+        <button class="lightbox-close" value="close" autofocus>Đóng</button>
+      </form>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong><span data-student="hoTen">[Điền họ và tên sinh viên]</span></strong> — MSSV: <span data-student="maSV">[Điền mã sinh viên]</span> — Lớp: <span data-student="lop">[Điền lớp]</span></p>
+      <p>Học phần: <span data-student="hocPhan">Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</span></p>
+    </div>
+  </footer>
+</body>
+</html>

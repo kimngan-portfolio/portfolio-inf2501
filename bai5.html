@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 5 — Portfolio INF2501</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">
+        <img src="assets/images/logo_nuae.png" alt="Logo Trường ĐH Sư phạm Nghệ thuật Trung ương" width="30" height="28" />
+        <span class="brand-text">
+          <span class="brand-name" data-student="hoTen">[Điền họ và tên sinh viên]</span>
+          <span class="brand-sub">NUAE · INF2501 · 2026</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span>Mục lục</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Giới thiệu</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="projects-submenu" popovertarget="projects-submenu">
+              <span>Dự án</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul id="projects-submenu" class="dropdown-list">
+              <li><a href="projects.html"><span class="plate-num-tag">00</span>Tổng quan Dự án (6 bài)</a></li>
+              <li><a href="bai1.html"><span class="plate-num-tag">01</span>Bài 1: Tệp tin và thư mục</a></li>
+              <li><a href="bai2.html"><span class="plate-num-tag">02</span>Bài 2: Tìm kiếm học thuật</a></li>
+              <li><a href="bai3.html"><span class="plate-num-tag">03</span>Bài 3: Viết Prompt hiệu quả</a></li>
+              <li><a href="bai4.html"><span class="plate-num-tag">04</span>Bài 4: Hợp tác trực tuyến</a></li>
+              <li><a href="bai5.html" aria-current="page"><span class="plate-num-tag">05</span>Bài 5: Sáng tạo nội dung số</a></li>
+              <li><a href="bai6.html"><span class="plate-num-tag">06</span>Bài 6: AI có trách nhiệm</a></li>
+            </ul>
+          </li>
+          <li><a href="conclusion.html">Tổng kết</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="chapter-banner">
+      <div class="container chapter-banner-grid">
+        <div>
+          <p class="breadcrumb"><a href="projects.html">Dự án</a> / Chương 5: Sáng tạo nội dung số</p>
+          <h1 data-split>Bài tập 5 (Mục 5.4): Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h1>
+          <p class="lead">Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) có sự hỗ trợ của công cụ AI tạo sinh.</p>
+        </div>
+        <div class="chapter-canvas-box" aria-hidden="true">
+          <canvas id="chapter-webgl" data-scene="chapter-5"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <div class="container case-layout">
+      <aside class="case-rail" aria-label="Thông tin bài tập">
+        <div class="rail-title">Hồ sơ bài tập</div>
+        <div class="rail-meta">
+          <div><span>Trọng số</span><strong>1,0 / 4,0 điểm</strong></div>
+          <div><span>Trạng thái</span><strong>Chờ cập nhật bài SV</strong></div>
+          <div><span>Công cụ</span><strong>Canva / AI Tạo sinh (Ghi rõ nguồn)</strong></div>
+        </div>
+        <ul class="rail-toc">
+          <li><a href="#muc-tieu">a. Mục tiêu bài tập</a></li>
+          <li><a href="#qua-trinh">b. Quá trình thực hiện</a></li>
+          <li><a href="#san-pham">c. Sản phẩm cuối cùng</a></li>
+        </ul>
+      </aside>
+
+      <div class="case-content">
+        <article id="muc-tieu" class="case-card" data-reveal>
+          <h2>a. Mục tiêu bài tập</h2>
+          <p>Kết hợp tư duy thẩm mỹ cá nhân của sinh viên nghệ thuật với công cụ AI tạo sinh để thiết kế sản phẩm truyền thông/nội dung số hoàn chỉnh, đảm bảo bản quyền.</p>
+        </article>
+
+        <article id="qua-trinh" class="case-card" data-reveal>
+          <h2>b. Tóm tắt quá trình thực hiện</h2>
+          <p>[Điền tóm tắt ý tưởng sáng tác, công cụ AI đã sử dụng và mục đích cụ thể, các bước chỉnh sửa hậu kỳ thủ công để mang dấu ấn cá nhân.]</p>
+        </article>
+
+        <article id="san-pham" class="case-card" data-reveal>
+          <h2>c. Sản phẩm cuối cùng</h2>
+          <div class="placeholder-dropzone">
+            <strong>Khu vực nhúng sản phẩm thật của sinh viên</strong>
+            <p style="margin-bottom:0;">Sản phẩm nội dung số hoàn thiện nhúng trực tiếp (ảnh độ phân giải cao, video hoặc bài viết) kèm khai báo công cụ AI minh bạch.</p>
+          </div>
+
+        </article>
+
+        <nav class="case-nav" aria-label="Điều hướng giữa các bài tập">
+          <a class="btn-secondary" href="bai4.html">← Bài 4: Hợp tác trực tuyến</a>
+          <a class="btn-primary" href="bai6.html">Bài 6: AI có trách nhiệm →</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <h1 id="lightbox-caption" class="lightbox-caption"></h1>
+      <form method="dialog">
+        <button class="lightbox-close" value="close" autofocus>Đóng</button>
+      </form>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong><span data-student="hoTen">[Điền họ và tên sinh viên]</span></strong> — MSSV: <span data-student="maSV">[Điền mã sinh viên]</span> — Lớp: <span data-student="lop">[Điền lớp]</span></p>
+      <p>Học phần: <span data-student="hocPhan">Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</span></p>
+    </div>
+  </footer>
+</body>
+</html>
