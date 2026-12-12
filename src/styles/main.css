@@ -696,6 +696,19 @@ p {
   font-weight: 600;
 }
 
+.dropdown-trigger svg {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.dropdown-trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+  color: var(--rose);
+}
+
+.dropdown-trigger[aria-expanded="true"] {
+  color: var(--ink);
+}
+
 .dropdown-list {
   list-style: none;
   margin: 0.3rem 0 0.4rem 0.65rem;
@@ -708,28 +721,89 @@ p {
 }
 
 .dropdown-list a {
+  position: relative;
   font-size: 0.83rem;
-  padding: 0.52rem 0.78rem;
+  padding: 0.56rem 0.82rem;
   justify-content: flex-start;
-  gap: 0.65rem;
-  border-radius: 8px;
+  gap: 0.72rem;
+  border-radius: 10px;
+  color: var(--ink-soft);
+  transition: background 0.24s ease, color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dropdown-list a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 0;
+  border-radius: 2px;
+  background: var(--rose);
+  transform: translateY(-50%);
+  transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  opacity: 0;
+}
+
+.dropdown-list a::after {
+  content: "→";
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--rose);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dropdown-list li:first-child a::after {
+  content: "↗";
 }
 
 .dropdown-list a:hover {
-  background: var(--bg-hover);
+  background: linear-gradient(90deg, var(--rose-soft) 0%, rgba(255, 255, 255, 0.03) 75%, transparent 100%);
   color: var(--ink);
+  transform: translateX(3px);
+}
+
+.dropdown-list a:hover::before,
+.dropdown-list a[aria-current="page"]::before {
+  height: 58%;
+  opacity: 1;
+}
+
+.dropdown-list a:hover::after,
+.dropdown-list a[aria-current="page"]::after {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .dropdown-list a[aria-current="page"] {
-  background: var(--rose-soft);
-  color: var(--rose);
+  background: linear-gradient(90deg, var(--rose-soft) 0%, transparent 100%);
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .plate-num-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--rose);
-  min-width: 1.4rem;
+  flex-shrink: 0;
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.dropdown-list a:hover .plate-num-tag,
+.dropdown-list a[aria-current="page"] .plate-num-tag {
+  border-color: var(--rose-border);
+  background: var(--rose-soft);
+  box-shadow: 0 0 12px rgba(226, 140, 150, 0.24);
 }
 
 .site-header.is-wide .menu-button {
@@ -778,15 +852,47 @@ p {
   inset: auto;
   height: auto;
   inline-size: max-content;
-  min-inline-size: 18.5rem;
-  margin: 0.65rem 0 0 0;
-  padding: 0.45rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  min-inline-size: 20.5rem;
+  margin: 0.75rem 0 0 0;
+  padding: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 80% 45% at 75% 0%, rgba(226, 140, 150, 0.14) 0%, transparent 65%),
+    rgba(10, 10, 14, 0.86);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   overflow: visible;
   z-index: 180;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
+  transition:
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    display 0.26s allow-discrete,
+    overlay 0.26s allow-discrete;
+}
+
+:root[data-theme="light"] .site-header.is-wide .dropdown-list[popover] {
+  border-color: rgba(10, 10, 13, 0.12);
+  background:
+    radial-gradient(ellipse 80% 45% at 75% 0%, rgba(184, 74, 90, 0.09) 0%, transparent 65%),
+    rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 24px 60px rgba(10, 10, 13, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+}
+
+:root[data-theme="light"] .dropdown-list a:hover {
+  background: linear-gradient(90deg, var(--rose-soft) 0%, rgba(10, 10, 13, 0.03) 75%, transparent 100%);
+}
+
+:root[data-theme="light"] .plate-num-tag {
+  background: rgba(10, 10, 13, 0.035);
 }
 
 .site-header.is-wide .dropdown-list::before {
@@ -794,7 +900,18 @@ p {
   position: absolute;
   inset-inline: 0;
   inset-block-end: 100%;
-  block-size: 0.65rem;
+  block-size: 0.85rem;
+}
+
+.site-header.is-wide .dropdown-list li:first-child {
+  padding-bottom: 0.42rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header.is-wide .dropdown-list li:first-child a {
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .site-header.is-wide .dropdown-list:not(:is(:popover-open, .\:popover-open)) {
@@ -803,7 +920,38 @@ p {
 
 .site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) {
   display: grid;
-  gap: 0.1rem;
+  gap: 0.12rem;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+}
+
+.site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) > li {
+  animation: dropdownItemIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) > li:nth-child(2) { animation-delay: 20ms; }
+.site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) > li:nth-child(3) { animation-delay: 40ms; }
+.site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) > li:nth-child(4) { animation-delay: 60ms; }
+.site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) > li:nth-child(5) { animation-delay: 80ms; }
+.site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) > li:nth-child(6) { animation-delay: 100ms; }
+.site-header.is-wide .dropdown-list:is(:popover-open, .\:popover-open) > li:nth-child(7) { animation-delay: 120ms; }
+
+@keyframes dropdownItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @supports not (position-anchor: --projects-trigger) {
