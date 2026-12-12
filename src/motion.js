@@ -9,20 +9,18 @@ import confetti from "canvas-confetti";
 gsap.registerPlugin(ScrollTrigger, Flip, SplitText, ScrollToPlugin);
 
 export function initMotionSystem() {
-  const mm = gsap.matchMedia();
-
-  // Always active: accessible UI controls (nav, lightbox, filter, ethics lab, prompt compare)
+  initThemeToggle();
   initResponsiveNav();
   initLightbox();
   initProjectFlipFilter();
   initEthicsLab();
-  initPromptCompareSlider();
+  initPromptCompareTabs();
   initScrollProgressFallback();
 
-  // Motion-enabled choreography (respects prefers-reduced-motion automatically via gsap.matchMedia)
+  const mm = gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     const lenis = new Lenis({
-      duration: 1.08,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -32,7 +30,7 @@ export function initMotionSystem() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Smooth anchor jumps via GSAP ScrollToPlugin
+    // Smooth anchor navigation via ScrollToPlugin
     for (const link of document.querySelectorAll('a[href^="#"]')) {
       link.addEventListener("click", (e) => {
         const id = link.getAttribute("href");
@@ -40,54 +38,55 @@ export function initMotionSystem() {
         const target = document.querySelector(id);
         if (!target) return;
         e.preventDefault();
-        gsap.to(window, { duration: 0.9, scrollTo: { y: target, offsetY: 72 }, ease: "power3.inOut" });
+        gsap.to(window, { duration: 0.85, scrollTo: { y: target, offsetY: 72 }, ease: "power3.inOut" });
       });
     }
 
-    // Official GSAP SplitText masked headline reveal
+    // Crisp SplitText masked line reveal
     for (const heading of document.querySelectorAll("[data-split]")) {
       const split = new SplitText(heading, { type: "lines", mask: "lines" });
       gsap.from(split.lines, {
         yPercent: 112,
-        duration: 0.95,
-        stagger: 0.1,
+        duration: 0.9,
+        stagger: 0.09,
         ease: "power4.out",
         clearProps: "transform",
       });
     }
 
-    // Hero staggered metadata & buttons
+    // Staggered hero UI elements
     const heroItems = document.querySelectorAll(".hero-anim");
     if (heroItems.length) {
       gsap.from(heroItems, {
-        y: 22,
+        y: 18,
         opacity: 0,
-        duration: 0.78,
+        duration: 0.75,
         stagger: 0.08,
-        delay: 0.15,
+        delay: 0.14,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
     }
 
-    // Watermark horizontal scrub parallax
-    const watermark = document.querySelector(".watermark-bg");
-    if (watermark) {
-      gsap.to(watermark, {
-        xPercent: -16,
+    // Subtle parallax on hero artwork backdrop
+    const heroBg = document.querySelector(".hero-backdrop-img");
+    if (heroBg) {
+      gsap.to(heroBg, {
+        yPercent: 12,
+        scale: 1.07,
         ease: "none",
         scrollTrigger: {
-          trigger: watermark.closest("section") || watermark,
-          start: "top bottom",
+          trigger: ".compute-hero",
+          start: "top top",
           end: "bottom top",
-          scrub: 1,
+          scrub: true,
         },
       });
     }
 
     // Multi-depth vertical parallax
     for (const el of document.querySelectorAll("[data-parallax-y]")) {
-      const dy = Number(el.getAttribute("data-parallax-y") || -40);
+      const dy = Number(el.getAttribute("data-parallax-y") || -28);
       gsap.to(el, {
         y: dy,
         ease: "none",
@@ -100,10 +99,10 @@ export function initMotionSystem() {
       });
     }
 
-    // Batched reveal animations (gsap-scrolltrigger best practice: ScrollTrigger.batch)
+    // Batched reveal animations (gsap-scrolltrigger best practice)
     const revealEls = document.querySelectorAll("[data-reveal]");
     if (revealEls.length) {
-      gsap.set(revealEls, { opacity: 0, y: 26 });
+      gsap.set(revealEls, { opacity: 0, y: 24 });
       ScrollTrigger.batch(revealEls, {
         start: "top 92%",
         once: true,
@@ -111,8 +110,8 @@ export function initMotionSystem() {
           gsap.to(batch, {
             opacity: 1,
             y: 0,
-            duration: 0.72,
-            stagger: 0.08,
+            duration: 0.7,
+            stagger: 0.07,
             ease: "power3.out",
             clearProps: "transform,opacity",
           });
@@ -120,56 +119,23 @@ export function initMotionSystem() {
       });
     }
 
-    // Active TOC rail highlight on chapter pages
-    const tocLinks = document.querySelectorAll(".rail-toc a[href^='#']");
-    for (const link of tocLinks) {
+    // Active TOC highlight on exercise pages
+    for (const link of document.querySelectorAll(".rail-toc a[href^='#']")) {
       const sec = document.querySelector(link.getAttribute("href"));
       if (!sec) continue;
       ScrollTrigger.create({
         trigger: sec,
-        start: "top 40%",
-        end: "bottom 40%",
+        start: "top 38%",
+        end: "bottom 38%",
         onToggle: (self) => link.classList.toggle("is-active", self.isActive),
       });
     }
 
-    // Pinned Horizontal Exhibition Gallery on Desktop (>= 960px)
-    const hSection = document.querySelector(".horizontal-gallery-section");
-    const hTrack = document.querySelector(".horizontal-track");
-    const curEl = document.getElementById("hgallery-cur");
-    const fillEl = document.getElementById("hgallery-fill");
-
-    if (hSection && hTrack && window.matchMedia("(min-width: 960px)").matches) {
-      const totalSlides = hTrack.querySelectorAll(".exhibit-slide").length || 6;
-      const getDist = () => Math.max(0, hTrack.scrollWidth - window.innerWidth + 96);
-
-      gsap.to(hTrack, {
-        x: () => -getDist(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: hSection,
-          pin: true,
-          scrub: 1,
-          start: "top top",
-          end: () => `+=${getDist()}`,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const idx = Math.min(totalSlides, Math.max(1, Math.round(self.progress * (totalSlides - 1)) + 1));
-            if (curEl) curEl.textContent = String(idx).padStart(2, "0");
-            if (fillEl) fillEl.style.width = `${Math.max(16.6, self.progress * 100)}%`;
-          },
-        },
-      });
-    }
-
-    // Conclusion page floating hover-reveal preview (using gsap.quickTo per gsap-performance)
+    // Smooth hover-reveal preview on Conclusion page (gsap.quickTo)
     initHoverPreviewIndex();
 
-    // Artist Paintbrush Cursor + Delicate Fading Watercolor Trail (using gsap.quickTo)
-    initPaintbrushCursor();
-
-    // Subtle 3D tilt on art frames
-    initArtTilt();
+    // Soft ambient cursor glow halo (non-intrusive, keeps crisp native pointer!)
+    initAmbientHalo();
 
     window.addEventListener("load", () => ScrollTrigger.refresh());
 
@@ -180,104 +146,54 @@ export function initMotionSystem() {
   });
 }
 
-/* ================= ARTIST PAINTBRUSH CURSOR + WATERCOLOR TRAIL ================= */
-function initPaintbrushCursor() {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  document.body.classList.add("has-brush-cursor");
+/* ================= 1-CLICK DARK <-> LIGHT TOGGLE (FOR WORD SCREENSHOTS) ================= */
+function initThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+  if (!btn) return;
 
-  const trailCanvas = document.createElement("canvas");
-  trailCanvas.id = "brush-trail";
-  trailCanvas.setAttribute("aria-hidden", "true");
-  document.body.appendChild(trailCanvas);
-  const ctx = trailCanvas.getContext("2d");
-
-  const resizeTrail = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    trailCanvas.width = Math.floor(window.innerWidth * dpr);
-    trailCanvas.height = Math.floor(window.innerHeight * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const isLight = () => root.dataset.theme === "light";
+  const render = () => {
+    const light = isLight();
+    btn.setAttribute("aria-pressed", String(light));
+    btn.setAttribute("title", light ? "Chuyển sang nền tối điện ảnh" : "Chuyển sang nền sáng để chụp báo cáo");
+    btn.innerHTML = light ? "☾" : "☀";
   };
-  resizeTrail();
-  window.addEventListener("resize", resizeTrail);
 
-  const cursor = document.createElement("div");
-  cursor.id = "brush-cursor";
-  cursor.setAttribute("aria-hidden", "true");
-  cursor.innerHTML = `
-    <svg class="brush-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M27.5 3.2C28.3 4 28.3 5.2 27.5 6L15.4 18.1L12.6 15.3L24.7 3.2C25.5 2.4 26.7 2.4 27.5 3.2Z" fill="#141413" stroke="#F6F4EF" stroke-width="1"/>
-      <path d="M15.4 18.1L12.6 15.3L9.8 18.1L12.6 20.9L15.4 18.1Z" fill="#D5D0C5" stroke="#141413" stroke-width="1"/>
-      <path d="M9.8 18.1C7.4 19.3 6.2 22.1 5.2 24.8C4.7 26.2 3.8 27.5 2.6 28.3C5.3 28.4 8.6 27.4 10.8 25.1C11.9 23.9 12.6 22.4 12.6 20.9L9.8 18.1Z" fill="#C94A38" stroke="#141413" stroke-width="1" stroke-linejoin="round"/>
-    </svg>
-    <span class="brush-tag"></span>
-  `;
-  document.body.appendChild(cursor);
-  const tagEl = cursor.querySelector(".brush-tag");
+  render();
 
-  const xTo = gsap.quickTo(cursor, "x", { duration: 0.12, ease: "power3" });
-  const yTo = gsap.quickTo(cursor, "y", { duration: 0.12, ease: "power3" });
+  btn.addEventListener("click", () => {
+    const next = isLight() ? "dark" : "light";
+    root.dataset.theme = next;
+    try {
+      if (next === "dark") localStorage.removeItem("v0-theme");
+      else localStorage.setItem("v0-theme", "light");
+    } catch {}
+    render();
+  });
+}
 
-  const points = [];
-  let lastX = -100;
-  let lastY = -100;
-  let isDown = false;
+/* ================= SUBTLE AMBIENT CURSOR HALO (GSAP quickTo) ================= */
+function initAmbientHalo() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const halo = document.createElement("div");
+  halo.id = "ambient-halo";
+  halo.setAttribute("aria-hidden", "true");
+  document.body.appendChild(halo);
+
+  const xTo = gsap.quickTo(halo, "x", { duration: 0.45, ease: "power3.out" });
+  const yTo = gsap.quickTo(halo, "y", { duration: 0.45, ease: "power3.out" });
 
   window.addEventListener(
     "pointermove",
     (e) => {
       xTo(e.clientX);
       yTo(e.clientY);
-      cursor.classList.add("is-visible");
-
-      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) > 3) {
-        points.push({ x: e.clientX, y: e.clientY, time: performance.now(), w: isDown ? 5.2 : 3.0 });
-        if (points.length > 30) points.shift();
-        lastX = e.clientX;
-        lastY = e.clientY;
-      }
+      halo.classList.add("is-visible");
     },
     { passive: true }
   );
-
-  window.addEventListener("pointerdown", () => { isDown = true; cursor.classList.add("is-down"); });
-  window.addEventListener("pointerup", () => { isDown = false; cursor.classList.remove("is-down"); });
-  document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
-
-  for (const target of document.querySelectorAll("[data-cursor]")) {
-    target.addEventListener("pointerenter", () => {
-      tagEl.textContent = target.getAttribute("data-cursor") || "";
-      cursor.classList.add("has-tag");
-    });
-    target.addEventListener("pointerleave", () => {
-      tagEl.textContent = "";
-      cursor.classList.remove("has-tag");
-    });
-  }
-
-  const draw = () => {
-    requestAnimationFrame(draw);
-    const now = performance.now();
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-    while (points.length && now - points[0].time > 500) points.shift();
-    if (points.length < 2) return;
-
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    for (let i = 1; i < points.length; i++) {
-      const p0 = points[i - 1];
-      const p1 = points[i];
-      const life = Math.max(0, 1 - (now - p1.time) / 500);
-      const t = i / points.length;
-      ctx.beginPath();
-      ctx.moveTo(p0.x, p0.y);
-      ctx.lineTo(p1.x, p1.y);
-      ctx.strokeStyle = `rgba(201, 74, 56, ${(life * t * 0.42).toFixed(3)})`;
-      ctx.lineWidth = Math.max(0.6, p1.w * life * t);
-      ctx.stroke();
-    }
-  };
-  draw();
+  document.addEventListener("pointerleave", () => halo.classList.remove("is-visible"));
 }
 
 /* ================= CONCLUSION FLOATING HOVER PREVIEW (GSAP quickTo) ================= */
@@ -296,8 +212,8 @@ function initHoverPreviewIndex() {
       preview.classList.add("is-open");
     });
     row.addEventListener("pointermove", (e) => {
-      xTo(e.clientX + 26);
-      yTo(e.clientY - 75);
+      xTo(e.clientX + 24);
+      yTo(e.clientY - 72);
     });
     row.addEventListener("pointerleave", () => {
       preview.classList.remove("is-open");
@@ -323,37 +239,18 @@ function initProjectFlipFilter() {
       }
 
       Flip.from(state, {
-        duration: 0.52,
+        duration: 0.5,
         ease: "power3.inOut",
         scale: true,
-        absolute: false,
         stagger: 0.03,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4 }),
+        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.38 }),
       });
     });
   }
 }
 
-/* ================= SUBTLE 3D TILT ON PORTRAIT & ART CARDS ================= */
-function initArtTilt() {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  for (const el of document.querySelectorAll("[data-tilt]")) {
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      const rx = (0.5 - py) * 5;
-      const ry = (px - 0.5) * 5;
-      el.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-    });
-    el.addEventListener("pointerleave", () => {
-      el.style.transform = "";
-    });
-  }
-}
-
 /* ================= BAI 3 INTERACTIVE PROMPT COMPARE TABS ================= */
-function initPromptCompareSlider() {
+function initPromptCompareTabs() {
   const tabs = document.querySelectorAll("[data-prompt-tab]");
   const panels = document.querySelectorAll("[data-prompt-panel]");
   if (!tabs.length || !panels.length) return;
@@ -539,7 +436,7 @@ function initEthicsLab() {
         particleCount: 90,
         spread: 70,
         origin: { y: 0.7 },
-        colors: ["#C94A38", "#141413", "#E8E3D8"],
+        colors: ["#E28C96", "#F5F5F7", "#FFFFFF"],
       });
     }
   };

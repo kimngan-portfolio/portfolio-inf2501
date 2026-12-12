@@ -4,23 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bài 5 — Portfolio INF2501</title>
+  <script>try{if(localStorage.getItem("v0-theme")==="light"){document.documentElement.dataset.theme="light";}}catch{}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
   <div id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
-
   <header class="site-header">
     <div class="header-inner">
       <a class="site-brand" href="index.html">
-        <img src="assets/images/logo_nuae.png" alt="Logo Trường ĐH Sư phạm Nghệ thuật Trung ương" width="30" height="28" />
-        <span class="brand-text">
-          <span class="brand-name" data-student="hoTen">[Điền họ và tên sinh viên]</span>
-          <span class="brand-sub">NUAE · INF2501 · 2026</span>
-        </span>
+        <img src="assets/images/logo_nuae.png" alt="Logo Trường ĐH Sư phạm Nghệ thuật Trung ương" width="26" height="24" />
+        <span class="brand-name" data-student="hoTen">[Điền họ và tên sinh viên]</span>
       </a>
 
       <nav class="site-nav" aria-label="Điều hướng chính">
@@ -50,20 +47,20 @@
           <li><a href="conclusion.html">Tổng kết</a></li>
         </ul>
       </nav>
+
+      <div class="header-right">
+        <button id="theme-toggle" class="theme-icon-btn" type="button" aria-label="Chuyển đổi giao diện Sáng / Tối" aria-pressed="false">☀</button>
+        <a class="nav-cta" href="bai6.html">Xem Bài 6</a>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="chapter-banner">
-      <div class="container chapter-banner-grid">
-        <div>
-          <p class="breadcrumb"><a href="projects.html">Dự án</a> / Chương 5: Sáng tạo nội dung số</p>
-          <h1 data-split>Bài tập 5 (Mục 5.4): Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h1>
-          <p class="lead">Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) có sự hỗ trợ của công cụ AI tạo sinh.</p>
-        </div>
-        <div class="chapter-canvas-box" aria-hidden="true">
-          <canvas id="chapter-webgl" data-scene="chapter-5"></canvas>
-        </div>
+    <section class="page-header">
+      <div class="container">
+        <p class="breadcrumb"><a href="projects.html">Dự án</a> / Chương 5: Sáng tạo nội dung số</p>
+        <h1 data-split>Bài tập 5 (Mục 5.4): Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h1>
+        <p class="lead">Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) có sự hỗ trợ của công cụ AI tạo sinh.</p>
       </div>
     </section>
 
@@ -112,7 +109,7 @@
 
   <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-bar">
-      <h1 id="lightbox-caption" class="lightbox-caption"></h1>
+      <h2 id="lightbox-caption" class="lightbox-caption"></h2>
       <form method="dialog">
         <button class="lightbox-close" value="close" autofocus>Đóng</button>
       </form>

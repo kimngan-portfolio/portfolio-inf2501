@@ -4,23 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tổng kết — Portfolio INF2501</title>
+  <script>try{if(localStorage.getItem("v0-theme")==="light"){document.documentElement.dataset.theme="light";}}catch{}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
   <div id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
-
   <header class="site-header">
     <div class="header-inner">
       <a class="site-brand" href="index.html">
-        <img src="assets/images/logo_nuae.png" alt="Logo Trường ĐH Sư phạm Nghệ thuật Trung ương" width="30" height="28" />
-        <span class="brand-text">
-          <span class="brand-name" data-student="hoTen">[Điền họ và tên sinh viên]</span>
-          <span class="brand-sub">NUAE · INF2501 · 2026</span>
-        </span>
+        <img src="assets/images/logo_nuae.png" alt="Logo Trường ĐH Sư phạm Nghệ thuật Trung ương" width="26" height="24" />
+        <span class="brand-name" data-student="hoTen">[Điền họ và tên sinh viên]</span>
       </a>
 
       <nav class="site-nav" aria-label="Điều hướng chính">
@@ -50,24 +47,24 @@
           <li><a href="conclusion.html" aria-current="page">Tổng kết</a></li>
         </ul>
       </nav>
+
+      <div class="header-right">
+        <button id="theme-toggle" class="theme-icon-btn" type="button" aria-label="Chuyển đổi giao diện Sáng / Tối" aria-pressed="false">☀</button>
+        <a class="nav-cta" href="bai6.html">Xem Bài 6</a>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="chapter-banner">
-      <div class="container chapter-banner-grid">
-        <div>
-          <p class="breadcrumb"><a href="index.html">Giới thiệu</a> / Tổng kết học phần</p>
-          <h1 data-split>Tổng kết hành trình <em class="italic-accent">INF2501</em></h1>
-          <p class="lead">Cảm nhận cá nhân, những kỹ năng số cốt lõi đã tích lũy, điểm tâm đắc, thách thức và danh mục liên kết nhanh tới trọn bộ 06 bài tập.</p>
-        </div>
-        <div class="chapter-canvas-box" aria-hidden="true">
-          <canvas id="chapter-webgl" data-scene="conclusion"></canvas>
-        </div>
+    <section class="page-header">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">Giới thiệu</a> / Tổng kết học phần</p>
+        <h1 data-split>Tổng kết hành trình <span class="rose-text">INF2501</span></h1>
+        <p class="lead">Cảm nhận cá nhân, những kỹ năng số cốt lõi đã tích lũy, điểm tâm đắc, thách thức và danh mục liên kết nhanh tới trọn bộ 06 bài tập.</p>
       </div>
     </section>
 
-    <div class="container section-pad">
+    <div class="container" style="padding-bottom: clamp(4rem, 7vw, 6.5rem);">
       <div class="case-card" data-reveal>
         <h2>1. Trải nghiệm và cảm nhận cá nhân</h2>
         <p>
@@ -96,39 +93,39 @@
             <strong>Điểm tâm đắc nhất:</strong> Bài tập 6 về sử dụng AI có trách nhiệm — nơi mình tự xây dựng bộ 5 nguyên tắc cá nhân cùng tấm Poster Infographic đồng bộ trực tiếp vào không gian Portfolio.
           </p>
           <p style="margin-bottom:0;">
-            <strong>Thách thức lớn nhất:</strong> Thiết kế cấu trúc 9 trang sao cho vừa đẹp mắt, nhiều tương tác mượt trên cả điện thoại và máy tính, vừa giữ nội dung rõ ràng để giảng viên dễ chấm điểm.
+            <strong>Thách thức lớn nhất:</strong> Thiết kế cấu trúc 9 trang sao cho vừa giàu thẩm mỹ nghệ thuật, hiệu ứng mượt mà trên cả điện thoại và máy tính, vừa giữ bố cục rõ ràng để giảng viên dễ chấm điểm.
           </p>
         </article>
       </div>
 
-      <section class="case-card" style="margin-top:1.85rem;" data-reveal aria-labelledby="index-heading">
+      <section class="case-card" style="margin-top:1.75rem;" data-reveal aria-labelledby="index-heading">
         <span class="mono">Liên kết nhanh · Rê chuột để xem ảnh bìa từng bài</span>
         <h2 id="index-heading" style="margin-top:0.5rem;">4. Toàn bộ 06 bài tập đã biên tập</h2>
 
         <div class="index-list">
-          <a class="index-row" href="bai1.html" data-preview-img="assets/images/cover_bai1.jpg" data-cursor="MỞ BÀI 01">
+          <a class="index-row" href="bai1.html" data-preview-img="assets/images/cover_bai1.jpg">
             <strong>01 · Thao tác cơ bản với tệp tin và thư mục</strong>
             <span class="mono">Chương 1 · ↗</span>
           </a>
-          <a class="index-row" href="bai2.html" data-preview-img="assets/images/cover_bai2.jpg" data-cursor="MỞ BÀI 02">
+          <a class="index-row" href="bai2.html" data-preview-img="assets/images/cover_bai2.jpg">
             <strong>02 · Tìm kiếm và đánh giá thông tin học thuật</strong>
             <span class="mono">Chương 2 · ↗</span>
           </a>
-          <a class="index-row" href="bai3.html" data-preview-img="assets/images/cover_bai3.jpg" data-cursor="MỞ BÀI 03">
+          <a class="index-row" href="bai3.html" data-preview-img="assets/images/cover_bai3.jpg">
             <strong>03 · Viết Prompt hiệu quả cho tác vụ học tập</strong>
             <span class="mono">Chương 3 · ↗</span>
           </a>
-          <a class="index-row" href="bai4.html" data-preview-img="assets/images/cover_bai4.jpg" data-cursor="MỞ BÀI 04">
+          <a class="index-row" href="bai4.html" data-preview-img="assets/images/cover_bai4.jpg">
             <strong>04 · Sử dụng công cụ hợp tác trực tuyến</strong>
             <span class="mono">Chương 4 · ↗</span>
           </a>
-          <a class="index-row" href="bai5.html" data-preview-img="assets/images/cover_bai5.jpg" data-cursor="MỞ BÀI 05">
+          <a class="index-row" href="bai5.html" data-preview-img="assets/images/cover_bai5.jpg">
             <strong>05 · Sáng tạo nội dung số với AI tạo sinh</strong>
             <span class="mono">Chương 5 · ↗</span>
           </a>
-          <a class="index-row" href="bai6.html" data-preview-img="assets/images/infographic_ai_co_trach_nhiem.png" data-cursor="MỞ BÀI 06">
+          <a class="index-row" href="bai6.html" data-preview-img="assets/images/infographic_ai_co_trach_nhiem.png">
             <strong>06 · Sử dụng AI có trách nhiệm trong học tập &amp; nghiên cứu</strong>
-            <span class="mono" style="color:var(--accent);">Hoàn thiện · ↗</span>
+            <span class="mono" style="color:var(--rose);">Hoàn thiện · ↗</span>
           </a>
         </div>
       </section>
@@ -141,7 +138,7 @@
 
   <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-bar">
-      <h1 id="lightbox-caption" class="lightbox-caption"></h1>
+      <h2 id="lightbox-caption" class="lightbox-caption"></h2>
       <form method="dialog">
         <button class="lightbox-close" value="close" autofocus>Đóng</button>
       </form>
