@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dự án học phần — Portfolio INF2501</title>
-  <script>try{if(localStorage.getItem("v0-theme")==="light"){document.documentElement.dataset.theme="light";}}catch{}</script>
+  <script>try{if(localStorage.getItem("ruri-theme")==="dark"){document.documentElement.dataset.theme="dark";}}catch{}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
             <li class="nav-dropdown">
               <button class="dropdown-trigger nav-menu-link" type="button" aria-expanded="false" aria-controls="projects-submenu" popovertarget="projects-submenu">
                 <span>Dự án</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
@@ -61,7 +61,7 @@
         <div class="theme-switch-slot">
           <div class="theme-toggle-switch">
             <label class="theme-switch-label" title="Chuyển đổi giao diện Sáng / Tối">
-              <input id="theme-toggle" type="checkbox" class="theme-switch-checkbox" aria-label="Chuyển đổi giao diện Sáng / Tối" />
+              <input id="theme-toggle" type="checkbox" class="theme-switch-checkbox" aria-label="Chuyển đổi giao diện Sáng / Tối" checked />
               <span class="theme-switch-slider"></span>
             </label>
           </div>
@@ -73,78 +73,83 @@
   <main id="main-content">
     <section class="page-header">
       <div class="container">
-        <p class="breadcrumb"><a href="index.html">Giới thiệu</a> / Danh mục Dự án</p>
-        <h1 data-split>Dự án học phần <span class="rose-text">INF2501</span></h1>
-        <p class="lead">Tổng hợp 06 bài tập thực hành từ Chương 1 đến Chương 6. Mỗi bài được biên tập thành trang độc lập gồm mục tiêu, quá trình thực hiện và sản phẩm cuối cùng.</p>
+        <div class="ruri-eyebrow-bar">
+          <span class="ruri-eyebrow">[ 01 ] / DANH MỤC 06 DỰ ÁN</span>
+          <a class="mono" href="index.html">← QUAY LẠI GIỚI THIỆU</a>
+        </div>
+        <div class="page-header-grid">
+          <h1 data-split>LƯU TRỮ<br />06 BÀI TẬP<span class="accent-text">.</span></h1>
+          <p class="lead">Tổng hợp trọn vẹn 06 bài tập thực hành từ Chương 1 đến Chương 6 của học phần INF2501. Bấm bộ lọc bên dưới để xem nhanh theo nhóm kỹ năng.</p>
+        </div>
       </div>
     </section>
 
-    <section class="container" style="padding-bottom: clamp(4rem, 7vw, 6.5rem);" aria-label="Danh sách 06 bài tập">
+    <section class="container" style="padding-bottom: clamp(4rem, 7vw, 6rem);" aria-label="Danh sách 06 bài tập">
       <div class="filter-bar" role="group" aria-label="Lọc dự án theo nhóm kỹ năng (GSAP Flip)">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tất cả (6)</button>
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tất cả (06)</button>
         <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Nền tảng &amp; Dữ liệu</button>
         <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; Sáng tạo</button>
         <button class="filter-btn" type="button" data-filter="collab" aria-pressed="false">Hợp tác &amp; Đạo đức</button>
       </div>
 
-      <div class="projects-grid two-col">
+      <div class="projects-grid">
         <article class="work-card" data-category="data">
           <div class="work-thumb"><img src="assets/images/cover_bai1.jpg" alt="Minh họa 3D Bài 1" loading="lazy" /></div>
           <div class="work-body">
-            <div class="work-meta"><span class="mono">Chương 1 · Mục 1.4 · 0,5 đ</span><span class="status-pill">Chờ cập nhật bài SV</span></div>
-            <h3>Bài 1: Thao tác cơ bản với tệp tin và thư mục</h3>
+            <div class="work-meta"><span class="mono"><strong class="accent-text">01</strong> · Chương 1 · 0,5 đ</span><span class="status-tag">Chờ cập nhật</span></div>
+            <h3>Bài 1: Tệp tin và thư mục</h3>
             <p>Thiết lập cấu trúc thư mục học tập khoa học và quy tắc đặt tên tệp thống nhất kèm ảnh chụp minh họa.</p>
-            <a class="work-link" href="bai1.html">Mở trang Bài 1</a>
+            <a class="ruri-link" href="bai1.html">Mở trang Bài 1 ↗</a>
           </div>
         </article>
 
         <article class="work-card" data-category="data">
           <div class="work-thumb"><img src="assets/images/cover_bai2.jpg" alt="Minh họa 3D Bài 2" loading="lazy" /></div>
           <div class="work-body">
-            <div class="work-meta"><span class="mono">Chương 2 · Mục 2.4 · 0,75 đ</span><span class="status-pill">Chờ cập nhật bài SV</span></div>
-            <h3>Bài 2: Tìm kiếm và đánh giá thông tin học thuật</h3>
+            <div class="work-meta"><span class="mono"><strong class="accent-text">02</strong> · Chương 2 · 0,75 đ</span><span class="status-tag">Chờ cập nhật</span></div>
+            <h3>Bài 2: Tìm kiếm học thuật</h3>
             <p>Thực hành tìm kiếm bằng toán tử nâng cao trên Google Scholar và lập bảng đánh giá độ tin cậy nguồn tin.</p>
-            <a class="work-link" href="bai2.html">Mở trang Bài 2</a>
+            <a class="ruri-link" href="bai2.html">Mở trang Bài 2 ↗</a>
           </div>
         </article>
 
         <article class="work-card" data-category="ai">
           <div class="work-thumb"><img src="assets/images/cover_bai3.jpg" alt="Minh họa 3D Bài 3" loading="lazy" /></div>
           <div class="work-body">
-            <div class="work-meta"><span class="mono">Chương 3 · Mục 3.4 · 0,75 đ</span><span class="status-pill">Chờ cập nhật bài SV</span></div>
-            <h3>Bài 3: Viết Prompt hiệu quả cho tác vụ học tập</h3>
-            <p>So sánh giữa Prompt ban đầu và Prompt cải tiến cùng phân tích chất lượng đầu ra của công cụ AI.</p>
-            <a class="work-link" href="bai3.html">Mở trang Bài 3</a>
+            <div class="work-meta"><span class="mono"><strong class="accent-text">03</strong> · Chương 3 · 0,75 đ</span><span class="status-tag">Chờ cập nhật</span></div>
+            <h3>Bài 3: Viết Prompt hiệu quả</h3>
+            <p>So sánh trực quan giữa Prompt ban đầu và Prompt cải tiến cùng phân tích chất lượng đầu ra của công cụ AI.</p>
+            <a class="ruri-link" href="bai3.html">Mở trang Bài 3 ↗</a>
           </div>
         </article>
 
         <article class="work-card" data-category="collab">
           <div class="work-thumb"><img src="assets/images/cover_bai4.jpg" alt="Minh họa 3D Bài 4" loading="lazy" /></div>
           <div class="work-body">
-            <div class="work-meta"><span class="mono">Chương 4 · Mục 4.4 · 0,5 đ</span><span class="status-pill">Chờ cập nhật bài SV</span></div>
-            <h3>Bài 4: Sử dụng công cụ hợp tác trực tuyến</h3>
+            <div class="work-meta"><span class="mono"><strong class="accent-text">04</strong> · Chương 4 · 0,5 đ</span><span class="status-tag">Chờ cập nhật</span></div>
+            <h3>Bài 4: Hợp tác trực tuyến</h3>
             <p>Minh chứng sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp, phản hồi trực tuyến.</p>
-            <a class="work-link" href="bai4.html">Mở trang Bài 4</a>
+            <a class="ruri-link" href="bai4.html">Mở trang Bài 4 ↗</a>
           </div>
         </article>
 
         <article class="work-card" data-category="ai">
           <div class="work-thumb"><img src="assets/images/cover_bai5.jpg" alt="Minh họa 3D Bài 5" loading="lazy" /></div>
           <div class="work-body">
-            <div class="work-meta"><span class="mono">Chương 5 · Mục 5.4 · 1,0 đ</span><span class="status-pill">Chờ cập nhật bài SV</span></div>
-            <h3>Bài 5: Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung</h3>
-            <p>Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI.</p>
-            <a class="work-link" href="bai5.html">Mở trang Bài 5</a>
+            <div class="work-meta"><span class="mono"><strong class="accent-text">05</strong> · Chương 5 · 1,0 đ</span><span class="status-tag">Chờ cập nhật</span></div>
+            <h3>Bài 5: Sáng tạo nội dung số</h3>
+            <p>Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ sáng tạo bởi AI.</p>
+            <a class="ruri-link" href="bai5.html">Mở trang Bài 5 ↗</a>
           </div>
         </article>
 
         <article class="work-card" data-category="collab">
           <div class="work-thumb"><img src="assets/images/infographic_ai_co_trach_nhiem.png" alt="Infographic Bài 6" loading="lazy" /></div>
           <div class="work-body">
-            <div class="work-meta"><span class="mono">Chương 6 · Mục 6.4 · 0,5 đ</span><span class="status-pill status-done">Hoàn thiện 100%</span></div>
-            <h3>Bài 6: Sử dụng AI có trách nhiệm trong học tập &amp; nghiên cứu</h3>
+            <div class="work-meta"><span class="mono"><strong class="accent-text">06</strong> · Chương 6 · 0,5 đ</span><span class="status-tag is-done">Hoàn thiện 100%</span></div>
+            <h3>Bài 6: AI có trách nhiệm</h3>
             <p>Nghiên cứu chính sách đại học, 5 nguyên tắc cá nhân, Poster Infographic, PDF báo cáo và trắc nghiệm tương tác.</p>
-            <a class="work-link" href="bai6.html">Xem chi tiết Bài 6</a>
+            <a class="ruri-link" href="bai6.html">Xem chi tiết Bài 6 ↗</a>
           </div>
         </article>
       </div>
@@ -161,7 +166,42 @@
     <img id="lightbox-img" class="lightbox-img" src="" alt="" />
   </dialog>
 
+  <section class="footer-upper" aria-label="Điều hướng nhanh cuối trang">
+    <div class="container">
+      <div class="ruri-eyebrow-bar">
+        <span class="ruri-eyebrow">[ 05 ] / TỔNG KẾT &amp; ĐIỀU HƯỚNG</span>
+        <span class="mono">NUAE · INF2501 · 2026</span>
+      </div>
+      <div class="footer-cta-grid">
+        <div>
+          <h2 style="margin-bottom:0;">KHÉP LẠI<br />HÀNH TRÌNH<span class="accent-text">.</span></h2>
+        </div>
+        <div>
+          <div class="footer-accent-bar"></div>
+          <p style="color:var(--ink-soft); max-width:44ch; margin-bottom:1.5rem;">
+            Toàn bộ 06 bài tập thực hành, cảm nhận cá nhân và sản phẩm học phần Công nghệ số &amp; Ứng dụng AI đều được hệ thống hóa công khai trong Portfolio này.
+          </p>
+          <a class="split-cta" href="conclusion.html">
+            <span class="split-cta-label">Đọc trang Tổng kết</span>
+            <span class="split-cta-arrow" aria-hidden="true"><span>↗</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-index-row">
+        <span class="ruri-eyebrow">SITE INDEX / 01—09</span>
+        <div class="footer-index-links">
+          <a class="ruri-link" href="index.html">Giới thiệu ↗</a>
+          <a class="ruri-link" href="projects.html">06 Dự án ↗</a>
+          <a class="ruri-link" href="conclusion.html">Tổng kết ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="site-footer">
+    <div class="container">
+      <div class="footer-wordmark" aria-hidden="true">INF2501<span class="dot">.</span></div>
+    </div>
     <div class="footer-inner">
       <p><strong><span data-student="hoTen">[Điền họ và tên sinh viên]</span></strong> — MSSV: <span data-student="maSV">[Điền mã sinh viên]</span> — Lớp: <span data-student="lop">[Điền lớp]</span></p>
       <p>Học phần: <span data-student="hocPhan">Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</span></p>

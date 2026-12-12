@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tổng kết — Portfolio INF2501</title>
-  <script>try{if(localStorage.getItem("v0-theme")==="light"){document.documentElement.dataset.theme="light";}}catch{}</script>
+  <script>try{if(localStorage.getItem("ruri-theme")==="dark"){document.documentElement.dataset.theme="dark";}}catch{}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
             <li class="nav-dropdown">
               <button class="dropdown-trigger nav-menu-link" type="button" aria-expanded="false" aria-controls="projects-submenu" popovertarget="projects-submenu">
                 <span>Dự án</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
@@ -61,7 +61,7 @@
         <div class="theme-switch-slot">
           <div class="theme-toggle-switch">
             <label class="theme-switch-label" title="Chuyển đổi giao diện Sáng / Tối">
-              <input id="theme-toggle" type="checkbox" class="theme-switch-checkbox" aria-label="Chuyển đổi giao diện Sáng / Tối" />
+              <input id="theme-toggle" type="checkbox" class="theme-switch-checkbox" aria-label="Chuyển đổi giao diện Sáng / Tối" checked />
               <span class="theme-switch-slider"></span>
             </label>
           </div>
@@ -73,21 +73,34 @@
   <main id="main-content">
     <section class="page-header">
       <div class="container">
-        <p class="breadcrumb"><a href="index.html">Giới thiệu</a> / Tổng kết học phần</p>
-        <h1 data-split>Tổng kết hành trình <span class="rose-text">INF2501</span></h1>
-        <p class="lead">Cảm nhận cá nhân, những kỹ năng số cốt lõi đã tích lũy, điểm tâm đắc, thách thức và danh mục liên kết nhanh tới trọn bộ 06 bài tập.</p>
+        <div class="ruri-eyebrow-bar">
+          <span class="ruri-eyebrow">[ 09 ] / TỔNG KẾT HỌC PHẦN</span>
+          <a class="mono" href="index.html">← QUAY LẠI GIỚI THIỆU</a>
+        </div>
+        <div class="page-header-grid">
+          <h1 data-split>TỔNG KẾT<br />INF2501<span class="accent-text">.</span></h1>
+          <p class="lead">Cảm nhận cá nhân, những kỹ năng số cốt lõi đã tích lũy, điểm tâm đắc, thách thức vượt qua và danh mục liên kết nhanh tới trọn bộ 06 bài tập.</p>
+        </div>
       </div>
     </section>
 
-    <div class="container" style="padding-bottom: clamp(4rem, 7vw, 6.5rem);">
+    <section class="crimson-statement" aria-label="Thông điệp tổng kết">
+      <div class="container crimson-statement-grid">
+        <h2>CHỦ ĐỘNG CÔNG CỤ SỐ.<br />GIỮ VỮNG CHẤT NGHỆ SĨ.</h2>
+        <p>
+          Quá trình tự hệ thống hóa 06 bài tập thành website Portfolio trực tuyến giúp mình nhận ra công nghệ số không hề khô khan — đó là công cụ thực tế giúp tổ chức tư liệu sáng tác gọn gàng và giới thiệu năng lực cá nhân chuyên nghiệp hơn.
+        </p>
+      </div>
+    </section>
+
+    <div class="container" style="padding-bottom: clamp(4rem, 7vw, 6rem);">
       <div class="case-card" data-reveal>
         <h2>1. Trải nghiệm và cảm nhận cá nhân</h2>
         <p>
-          Quá trình tự tay hệ thống hóa lại 06 bài tập thành một website Portfolio trực tuyến giúp mình thay đổi hẳn cách nhìn về môn Công nghệ số.
-          Thay vì cảm thấy công nghệ khô khan và xa lạ với sinh viên nghệ thuật, mình nhận ra đây là công cụ thực tế giúp tổ chức tư liệu sáng tác ngăn nắp và giới thiệu năng lực cá nhân chuyên nghiệp hơn.
+          Xuyên suốt 6 chương học của môn Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo, mình đi từ việc sắp xếp lại từng thư mục học tập, biết tra cứu tài liệu khoa học có kiểm chứng, cho tới thực hành viết Prompt rõ ngữ cảnh và đặt ra ranh giới đạo đức khi dùng AI.
         </p>
         <p style="margin-bottom:0;">
-          <em>[Ghi chú: Sinh viên có thể bổ sung thêm 2–3 câu trải nghiệm thật của bản thân sau khi hoàn thiện đủ Bài 1–5 để đảm bảo đúng quy định tự viết cảm nhận.]</em>
+          <em>[Ghi chú: Sinh viên bổ sung thêm 2–3 câu trải nghiệm thực tế của bản thân sau khi hoàn thiện đủ Bài 1–5 để đảm bảo đúng quy định tự viết cảm nhận.]</em>
         </p>
       </div>
 
@@ -105,16 +118,16 @@
         <article class="case-card" data-reveal style="margin-bottom:0;">
           <h2>3. Điểm tâm đắc &amp; thách thức vượt qua</h2>
           <p>
-            <strong>Điểm tâm đắc nhất:</strong> Bài tập 6 về sử dụng AI có trách nhiệm — nơi mình tự xây dựng bộ 5 nguyên tắc cá nhân cùng tấm Poster Infographic đồng bộ trực tiếp vào không gian Portfolio.
+            <strong>Điểm tâm đắc nhất:</strong> Thiết kế trọn bộ Portfolio 9 trang theo phong cách tạp chí mỹ thuật hiện đại, nơi cả 6 bài tập và sản phẩm Infographic được trưng bày đồng bộ, sắc nét.
           </p>
           <p style="margin-bottom:0;">
-            <strong>Thách thức lớn nhất:</strong> Thiết kế cấu trúc 9 trang sao cho vừa giàu thẩm mỹ nghệ thuật, hiệu ứng mượt mà trên cả điện thoại và máy tính, vừa giữ bố cục rõ ràng để giảng viên dễ chấm điểm.
+            <strong>Thách thức lớn nhất:</strong> Cân bằng giữa tính thẩm mỹ nghệ thuật, hiệu ứng tương tác mượt trên cả máy tính lẫn điện thoại và bố cục rõ ràng để giảng viên dễ dàng chấm điểm từng mục.
           </p>
         </article>
       </div>
 
       <section class="case-card" style="margin-top:1.75rem;" data-reveal aria-labelledby="index-heading">
-        <span class="mono">Liên kết nhanh · Rê chuột để xem ảnh bìa từng bài</span>
+        <span class="ruri-eyebrow">LIÊN KẾT NHANH · RÊ CHUỘT ĐỂ XEM ẢNH BÌA TỪNG BÀI</span>
         <h2 id="index-heading" style="margin-top:0.5rem;">4. Toàn bộ 06 bài tập đã biên tập</h2>
 
         <div class="index-list">
@@ -140,7 +153,7 @@
           </a>
           <a class="index-row" href="bai6.html" data-preview-img="assets/images/infographic_ai_co_trach_nhiem.png">
             <strong>06 · Sử dụng AI có trách nhiệm trong học tập &amp; nghiên cứu</strong>
-            <span class="mono" style="color:var(--rose);">Hoàn thiện · ↗</span>
+            <span class="mono" style="color:var(--accent);">Hoàn thiện · ↗</span>
           </a>
         </div>
       </section>
@@ -161,7 +174,42 @@
     <img id="lightbox-img" class="lightbox-img" src="" alt="" />
   </dialog>
 
+  <section class="footer-upper" aria-label="Điều hướng nhanh cuối trang">
+    <div class="container">
+      <div class="ruri-eyebrow-bar">
+        <span class="ruri-eyebrow">[ 05 ] / TỔNG KẾT &amp; ĐIỀU HƯỚNG</span>
+        <span class="mono">NUAE · INF2501 · 2026</span>
+      </div>
+      <div class="footer-cta-grid">
+        <div>
+          <h2 style="margin-bottom:0;">KHÉP LẠI<br />HÀNH TRÌNH<span class="accent-text">.</span></h2>
+        </div>
+        <div>
+          <div class="footer-accent-bar"></div>
+          <p style="color:var(--ink-soft); max-width:44ch; margin-bottom:1.5rem;">
+            Toàn bộ 06 bài tập thực hành, cảm nhận cá nhân và sản phẩm học phần Công nghệ số &amp; Ứng dụng AI đều được hệ thống hóa công khai trong Portfolio này.
+          </p>
+          <a class="split-cta" href="conclusion.html">
+            <span class="split-cta-label">Đọc trang Tổng kết</span>
+            <span class="split-cta-arrow" aria-hidden="true"><span>↗</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-index-row">
+        <span class="ruri-eyebrow">SITE INDEX / 01—09</span>
+        <div class="footer-index-links">
+          <a class="ruri-link" href="index.html">Giới thiệu ↗</a>
+          <a class="ruri-link" href="projects.html">06 Dự án ↗</a>
+          <a class="ruri-link" href="conclusion.html">Tổng kết ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="site-footer">
+    <div class="container">
+      <div class="footer-wordmark" aria-hidden="true">INF2501<span class="dot">.</span></div>
+    </div>
     <div class="footer-inner">
       <p><strong><span data-student="hoTen">[Điền họ và tên sinh viên]</span></strong> — MSSV: <span data-student="maSV">[Điền mã sinh viên]</span> — Lớp: <span data-student="lop">[Điền lớp]</span></p>
       <p>Học phần: <span data-student="hocPhan">Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</span></p>

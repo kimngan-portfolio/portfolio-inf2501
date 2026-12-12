@@ -13,6 +13,8 @@ export function initMotionSystem() {
   initResponsiveNav();
   initLightbox();
   initProjectFlipFilter();
+  initInteractiveMargins();
+  initPortraitSwitcher();
   initEthicsLab();
   initPromptCompareTabs();
   initScrollProgressFallback();
@@ -20,7 +22,7 @@ export function initMotionSystem() {
   const mm = gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -38,45 +40,44 @@ export function initMotionSystem() {
         const target = document.querySelector(id);
         if (!target) return;
         e.preventDefault();
-        gsap.to(window, { duration: 0.85, scrollTo: { y: target, offsetY: 72 }, ease: "power3.inOut" });
+        gsap.to(window, { duration: 0.82, scrollTo: { y: target, offsetY: 76 }, ease: "power3.inOut" });
       });
     }
 
-    // Crisp SplitText masked line reveal
+    // Crisp SplitText masked reveal (Ruri editorial feel — zero gimmicky bounce)
     for (const heading of document.querySelectorAll("[data-split]")) {
       const split = new SplitText(heading, { type: "lines", mask: "lines" });
       gsap.from(split.lines, {
-        yPercent: 112,
-        duration: 0.9,
-        stagger: 0.09,
+        yPercent: 108,
+        duration: 0.85,
+        stagger: 0.08,
         ease: "power4.out",
         clearProps: "transform",
       });
     }
 
-    // Staggered hero UI elements
     const heroItems = document.querySelectorAll(".hero-anim");
     if (heroItems.length) {
       gsap.from(heroItems, {
-        y: 18,
+        y: 16,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        delay: 0.14,
+        duration: 0.72,
+        stagger: 0.07,
+        delay: 0.12,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
     }
 
-    // Subtle parallax on hero artwork backdrop
-    const heroBg = document.querySelector(".hero-backdrop-img");
-    if (heroBg) {
-      gsap.to(heroBg, {
-        yPercent: 12,
-        scale: 1.07,
+    // Subtle parallax on Ruri hero artwork
+    const heroArt = document.querySelector(".ruri-hero-art");
+    if (heroArt) {
+      gsap.to(heroArt, {
+        yPercent: 8,
+        scale: 1.05,
         ease: "none",
         scrollTrigger: {
-          trigger: ".compute-hero",
+          trigger: ".ruri-hero-frame",
           start: "top top",
           end: "bottom top",
           scrub: true,
@@ -84,25 +85,10 @@ export function initMotionSystem() {
       });
     }
 
-    // Multi-depth vertical parallax
-    for (const el of document.querySelectorAll("[data-parallax-y]")) {
-      const dy = Number(el.getAttribute("data-parallax-y") || -28);
-      gsap.to(el, {
-        y: dy,
-        ease: "none",
-        scrollTrigger: {
-          trigger: el.closest("section") || el,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
-    }
-
-    // Batched reveal animations (gsap-scrolltrigger best practice)
+    // Batched reveal animations
     const revealEls = document.querySelectorAll("[data-reveal]");
     if (revealEls.length) {
-      gsap.set(revealEls, { opacity: 0, y: 24 });
+      gsap.set(revealEls, { opacity: 0, y: 22 });
       ScrollTrigger.batch(revealEls, {
         start: "top 92%",
         once: true,
@@ -110,7 +96,7 @@ export function initMotionSystem() {
           gsap.to(batch, {
             opacity: 1,
             y: 0,
-            duration: 0.7,
+            duration: 0.68,
             stagger: 0.07,
             ease: "power3.out",
             clearProps: "transform,opacity",
@@ -131,12 +117,7 @@ export function initMotionSystem() {
       });
     }
 
-    // Smooth hover-reveal preview on Conclusion page (gsap.quickTo)
     initHoverPreviewIndex();
-
-    // Soft ambient cursor glow halo (non-intrusive, keeps crisp native pointer!)
-    initAmbientHalo();
-
     window.addEventListener("load", () => ScrollTrigger.refresh());
 
     return () => {
@@ -146,19 +127,20 @@ export function initMotionSystem() {
   });
 }
 
-/* ================= 1-CLICK DARK <-> LIGHT TOGGLE (UIVERSE MOON/SUN SWITCH) ================= */
+/* ================= LIGHT (DEFAULT RURI PAPER) <-> DARK (PETROL OBSIDIAN) TOGGLE ================= */
 function initThemeToggle() {
   const input = document.getElementById("theme-toggle");
   const root = document.documentElement;
   if (!input) return;
 
-  const isLight = () => root.dataset.theme === "light";
+  const isDark = () => root.dataset.theme === "dark";
   const sync = () => {
-    const light = isLight();
-    input.checked = light;
+    const dark = isDark();
+    // Madflows switch: unchecked = Moon (Dark), checked = Sun (Light)
+    input.checked = !dark;
     const label = input.closest("label");
     if (label) {
-      label.setAttribute("title", light ? "Chuyển sang giao diện tối" : "Chuyển sang giao diện sáng");
+      label.setAttribute("title", dark ? "Chuyển sang nền giấy sáng (Ruri)" : "Chuyển sang nền tối (Obsidian)");
     }
   };
 
@@ -166,36 +148,82 @@ function initThemeToggle() {
 
   input.addEventListener("change", () => {
     const next = input.checked ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-      if (next === "dark") localStorage.removeItem("v0-theme");
-      else localStorage.setItem("v0-theme", "light");
-    } catch {}
+    if (next === "dark") {
+      root.dataset.theme = "dark";
+      try { localStorage.setItem("ruri-theme", "dark"); } catch {}
+    } else {
+      delete root.dataset.theme;
+      try { localStorage.removeItem("ruri-theme"); } catch {}
+    }
     sync();
   });
 }
 
-/* ================= SUBTLE AMBIENT CURSOR HALO (GSAP quickTo) ================= */
-function initAmbientHalo() {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const halo = document.createElement("div");
-  halo.id = "ambient-halo";
-  halo.setAttribute("aria-hidden", "true");
-  document.body.appendChild(halo);
+/* ================= IN THE MARGINS — IN-PLACE INTERACTIVE STUDY CARDS ================= */
+function initInteractiveMargins() {
+  const studyBox = document.getElementById("margin-forms-card");
+  if (studyBox) {
+    const panels = studyBox.querySelectorAll(".study-panel");
+    const orb = studyBox.querySelector(".study-orb");
+    const labelEl = studyBox.querySelector("[data-study-label]");
+    const states = [
+      { idx: 0, orbX: "-95px", label: "01 / Dữ liệu & Tìm kiếm học thuật (Bài 1–2)" },
+      { idx: 1, orbX: "0px", label: "02 / Viết Prompt & Hợp tác số (Bài 3–4)" },
+      { idx: 2, orbX: "95px", label: "03 / Sáng tạo nội dung & Đạo đức AI (Bài 5–6)" },
+    ];
+    let cur = 0;
 
-  const xTo = gsap.quickTo(halo, "x", { duration: 0.45, ease: "power3.out" });
-  const yTo = gsap.quickTo(halo, "y", { duration: 0.45, ease: "power3.out" });
+    const applyState = () => {
+      const s = states[cur];
+      panels.forEach((p, i) => p.classList.toggle("is-accent", i === s.idx));
+      if (orb) orb.style.transform = `translateX(${s.orbX})`;
+      if (labelEl) labelEl.textContent = s.label;
+    };
 
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      xTo(e.clientX);
-      yTo(e.clientY);
-      halo.classList.add("is-visible");
-    },
-    { passive: true }
-  );
-  document.addEventListener("pointerleave", () => halo.classList.remove("is-visible"));
+    applyState();
+    studyBox.addEventListener("click", () => {
+      cur = (cur + 1) % states.length;
+      applyState();
+    });
+  }
+
+  const typeBox = document.getElementById("margin-type-card");
+  if (typeBox) {
+    const glyph = typeBox.querySelector(".crimson-glyph");
+    const note = typeBox.querySelector("[data-type-note]");
+    let toggled = false;
+    typeBox.addEventListener("click", () => {
+      toggled = !toggled;
+      if (glyph) glyph.textContent = toggled ? "AI 06." : "Aa 06.";
+      if (note) {
+        note.textContent = toggled
+          ? "Prompt chuẩn = Vai trò + Ngữ cảnh + Ràng buộc + Kiểm chứng nguồn."
+          : "Bấm để chuyển chế độ đối chiếu — Tư duy mỹ thuật × Công cụ số.";
+      }
+    });
+  }
+}
+
+/* ================= ABOUT PORTRAIT SWITCHER (MANGA INK <-> 3D PERSONA) ================= */
+function initPortraitSwitcher() {
+  const img = document.getElementById("about-portrait-img");
+  const trigger = document.getElementById("about-portrait-trigger");
+  const btns = document.querySelectorAll("[data-portrait-src]");
+  if (!img || !btns.length) return;
+
+  for (const btn of btns) {
+    btn.addEventListener("click", () => {
+      const src = btn.getAttribute("data-portrait-src");
+      const cap = btn.getAttribute("data-portrait-caption") || "";
+      if (!src) return;
+      img.src = src;
+      if (trigger) {
+        trigger.setAttribute("data-lightbox-src", src);
+        trigger.setAttribute("data-lightbox-caption", cap);
+      }
+      for (const b of btns) b.setAttribute("aria-pressed", String(b === btn));
+    });
+  }
 }
 
 /* ================= CONCLUSION FLOATING HOVER PREVIEW (GSAP quickTo) ================= */
@@ -241,11 +269,11 @@ function initProjectFlipFilter() {
       }
 
       Flip.from(state, {
-        duration: 0.5,
+        duration: 0.48,
         ease: "power3.inOut",
         scale: true,
         stagger: 0.03,
-        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.38 }),
+        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.36 }),
       });
     });
   }
@@ -281,7 +309,7 @@ function initScrollProgressFallback() {
   window.addEventListener("scroll", onScroll, { passive: true });
 }
 
-/* ================= RESPONSIVE NAVBAR (MODERN WEB GUIDANCE) ================= */
+/* ================= RESPONSIVE NAVBAR + CENTERED POPOVER ================= */
 function initResponsiveNav() {
   const header = document.querySelector(".site-header");
   const inner = header?.querySelector(".header-inner");
@@ -349,7 +377,7 @@ function initResponsiveNav() {
   const positionSubmenu = () => {
     if (!header.classList.contains("is-wide") || !submenu.matches(":popover-open")) return;
     const tr = trigger.getBoundingClientRect();
-    const sw = submenu.offsetWidth || 320;
+    const sw = submenu.offsetWidth || 328;
     const sh = submenu.offsetHeight || 320;
     let top = tr.bottom + 12;
     if (top + sh > window.innerHeight - 12) {
@@ -442,7 +470,7 @@ function initEthicsLab() {
         particleCount: 90,
         spread: 70,
         origin: { y: 0.7 },
-        colors: ["#E28C96", "#F5F5F7", "#FFFFFF"],
+        colors: ["#E63A3F", "#001E25", "#F5F0E9"],
       });
     }
   };

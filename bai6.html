@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bài 6: AI có trách nhiệm — Portfolio INF2501</title>
-  <script>try{if(localStorage.getItem("v0-theme")==="light"){document.documentElement.dataset.theme="light";}}catch{}</script>
+  <script>try{if(localStorage.getItem("ruri-theme")==="dark"){document.documentElement.dataset.theme="dark";}}catch{}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
             <li class="nav-dropdown">
               <button class="dropdown-trigger nav-menu-link" type="button" aria-expanded="false" aria-controls="projects-submenu" popovertarget="projects-submenu">
                 <span>Dự án</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
@@ -61,7 +61,7 @@
         <div class="theme-switch-slot">
           <div class="theme-toggle-switch">
             <label class="theme-switch-label" title="Chuyển đổi giao diện Sáng / Tối">
-              <input id="theme-toggle" type="checkbox" class="theme-switch-checkbox" aria-label="Chuyển đổi giao diện Sáng / Tối" />
+              <input id="theme-toggle" type="checkbox" class="theme-switch-checkbox" aria-label="Chuyển đổi giao diện Sáng / Tối" checked />
               <span class="theme-switch-slider"></span>
             </label>
           </div>
@@ -73,18 +73,23 @@
   <main id="main-content">
     <section class="page-header">
       <div class="container">
-        <p class="breadcrumb"><a href="projects.html">Dự án</a> / Chương 6: An toàn và liêm chính học thuật trong môi trường số</p>
-        <h1 data-split>Bài tập 6 (Mục 6.4): <span class="rose-text">Sử dụng AI có trách nhiệm</span></h1>
-        <p class="lead">Nghiên cứu chính sách đại học, thực hành đối chiếu đa nguồn, bộ 5 nguyên tắc cá nhân, Poster Infographic và bài kiểm tra tương tác.</p>
+        <div class="ruri-eyebrow-bar">
+          <span class="ruri-eyebrow">[ 06 ] / CHƯƠNG 6 · AN TOÀN &amp; LIÊM CHÍNH HỌC THUẬT</span>
+          <a class="mono" href="projects.html">← QUAY LẠI DỰ ÁN</a>
+        </div>
+        <div class="page-header-grid">
+          <h1 data-split>Bài tập 6: Sử dụng AI có trách nhiệm<span class="accent-text">.</span></h1>
+          <p class="lead">Nghiên cứu chính sách đại học, thực hành đối chiếu đa nguồn, bộ 5 nguyên tắc cá nhân, Poster Infographic và bài kiểm tra tương tác.</p>
+        </div>
       </div>
     </section>
 
     <div class="container case-layout">
       <aside class="case-rail" aria-label="Thông tin bài tập">
-        <div class="rail-title">Hồ sơ bài tập</div>
+        <div class="rail-title">Hồ sơ bài tập · 06</div>
         <div class="rail-meta">
           <div><span>Trọng số</span><strong>0,5 / 4,0 điểm</strong></div>
-          <div><span>Trạng thái</span><strong style="color:var(--rose);">Đã hoàn thiện 100%</strong></div>
+          <div><span>Trạng thái</span><strong style="color:var(--accent);">Đã hoàn thiện 100%</strong></div>
           <div><span>Công cụ</span><strong>ChatGPT (GPT-4o) + Thiết kế Poster</strong></div>
         </div>
         <ul class="rail-toc">
@@ -136,7 +141,7 @@
             </button>
             <div class="figure-caption">
               <span>Bấm vào ảnh để mở xem toàn màn hình (Lightbox).</span>
-              <a class="btn-secondary" href="assets/BaoCao_Bai6_Chot_5Trang.pdf" target="_blank" rel="noopener">Mở báo cáo PDF (5 trang) ↗</a>
+              <a class="btn-sharp" href="assets/BaoCao_Bai6_Chot_5Trang.pdf" target="_blank" rel="noopener">Mở báo cáo PDF (5 trang) ↗</a>
             </div>
           </div>
 
@@ -226,15 +231,18 @@
               </div>
             </div>
 
-            <div style="margin-top:1.1rem;">
-              <button id="ethics-reset" class="btn-secondary" type="button">Làm lại bài kiểm tra</button>
+            <div style="margin-top:1.15rem;">
+              <button id="ethics-reset" class="btn-sharp" type="button">Làm lại bài kiểm tra</button>
             </div>
           </section>
         </article>
 
         <nav class="case-nav" aria-label="Điều hướng giữa các bài tập">
-          <a class="btn-secondary" href="bai5.html">← Bài 5: Sáng tạo nội dung số</a>
-          <a class="btn-primary" href="conclusion.html">Trang Tổng kết (Conclusion) →</a>
+          <a class="btn-sharp" href="bai5.html">← Bài 5: Sáng tạo nội dung số</a>
+          <a class="split-cta" href="conclusion.html">
+            <span class="split-cta-label">Trang Tổng kết</span>
+            <span class="split-cta-arrow" aria-hidden="true"><span>→</span></span>
+          </a>
         </nav>
       </div>
     </div>
@@ -250,7 +258,42 @@
     <img id="lightbox-img" class="lightbox-img" src="" alt="" />
   </dialog>
 
+  <section class="footer-upper" aria-label="Điều hướng nhanh cuối trang">
+    <div class="container">
+      <div class="ruri-eyebrow-bar">
+        <span class="ruri-eyebrow">[ 05 ] / TỔNG KẾT &amp; ĐIỀU HƯỚNG</span>
+        <span class="mono">NUAE · INF2501 · 2026</span>
+      </div>
+      <div class="footer-cta-grid">
+        <div>
+          <h2 style="margin-bottom:0;">KHÉP LẠI<br />HÀNH TRÌNH<span class="accent-text">.</span></h2>
+        </div>
+        <div>
+          <div class="footer-accent-bar"></div>
+          <p style="color:var(--ink-soft); max-width:44ch; margin-bottom:1.5rem;">
+            Toàn bộ 06 bài tập thực hành, cảm nhận cá nhân và sản phẩm học phần Công nghệ số &amp; Ứng dụng AI đều được hệ thống hóa công khai trong Portfolio này.
+          </p>
+          <a class="split-cta" href="conclusion.html">
+            <span class="split-cta-label">Đọc trang Tổng kết</span>
+            <span class="split-cta-arrow" aria-hidden="true"><span>↗</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-index-row">
+        <span class="ruri-eyebrow">SITE INDEX / 01—09</span>
+        <div class="footer-index-links">
+          <a class="ruri-link" href="index.html">Giới thiệu ↗</a>
+          <a class="ruri-link" href="projects.html">06 Dự án ↗</a>
+          <a class="ruri-link" href="conclusion.html">Tổng kết ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="site-footer">
+    <div class="container">
+      <div class="footer-wordmark" aria-hidden="true">INF2501<span class="dot">.</span></div>
+    </div>
     <div class="footer-inner">
       <p><strong><span data-student="hoTen">[Điền họ và tên sinh viên]</span></strong> — MSSV: <span data-student="maSV">[Điền mã sinh viên]</span> — Lớp: <span data-student="lop">[Điền lớp]</span></p>
       <p>Học phần: <span data-student="hocPhan">Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</span></p>

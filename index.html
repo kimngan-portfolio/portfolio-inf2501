@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Giới thiệu — Portfolio Học phần INF2501</title>
-  <script>try{if(localStorage.getItem("v0-theme")==="light"){document.documentElement.dataset.theme="light";}}catch{}</script>
+  <script>try{if(localStorage.getItem("ruri-theme")==="dark"){document.documentElement.dataset.theme="dark";}}catch{}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="module" src="/src/main.js"></script>
 </head>
-<body class="has-dark-hero">
+<body>
   <div id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
   <header class="site-header">
@@ -39,7 +39,7 @@
             <li class="nav-dropdown">
               <button class="dropdown-trigger nav-menu-link" type="button" aria-expanded="false" aria-controls="projects-submenu" popovertarget="projects-submenu">
                 <span>Dự án</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
@@ -61,7 +61,7 @@
         <div class="theme-switch-slot">
           <div class="theme-toggle-switch">
             <label class="theme-switch-label" title="Chuyển đổi giao diện Sáng / Tối">
-              <input id="theme-toggle" type="checkbox" class="theme-switch-checkbox" aria-label="Chuyển đổi giao diện Sáng / Tối" />
+              <input id="theme-toggle" type="checkbox" class="theme-switch-checkbox" aria-label="Chuyển đổi giao diện Sáng / Tối" checked />
               <span class="theme-switch-slider"></span>
             </label>
           </div>
@@ -71,301 +71,319 @@
   </header>
 
   <main id="main-content">
-    <!-- HERO · COMPUTE-STYLE FULL-BLEED CHIAROSCURO + THREE.JS LUMINOUS PETALS -->
-    <section class="compute-hero" aria-labelledby="about-heading">
-      <div class="hero-backdrop" aria-hidden="true">
-        <img
-          class="hero-backdrop-img"
-          src="assets/images/hero_blossom.jpg"
-          alt=""
-          fetchpriority="high"
-        />
-      </div>
-      <canvas id="hero-webgl" aria-hidden="true"></canvas>
-
-      <div class="container hero-content">
-        <div class="hero-main-block">
-          <div class="hero-eyebrow hero-anim">Trường ĐH Sư phạm Nghệ thuật Trung ương · INF2501</div>
-          <h1 id="about-heading" class="compute-title" data-split>
-            Nghệ thuật số,<br />tư duy sáng tạo &amp;<br /><span class="rose-text">AI có trách nhiệm</span>
-          </h1>
-          <p class="compute-lead hero-anim">
-            Portfolio cá nhân của <strong data-student="hoTen">[Điền họ và tên sinh viên]</strong> — hệ thống hóa trọn vẹn 06 bài tập thực hành từ Chương 1 đến Chương 6 trong học phần Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo.
-          </p>
-          <div class="cta-row hero-anim">
-            <a class="btn-primary" href="#projects-preview">Khám phá 06 dự án ↗</a>
-            <a class="text-link" href="#persona">Hồ sơ sinh viên ↓</a>
-          </div>
-        </div>
-
-        <div class="compute-metrics hero-anim" aria-label="Tổng quan cấu trúc Portfolio">
-          <div class="metric-group">
-            <div class="metric-item">
-              <strong>06</strong>
-              <span>Chương học phần INF2501</span>
-            </div>
-            <div class="metric-item">
-              <strong>09</strong>
-              <span>Trang Portfolio chuẩn hóa</span>
-            </div>
-            <div class="metric-item">
-              <strong>05</strong>
-              <span>Nguyên tắc AI có trách nhiệm</span>
-            </div>
-          </div>
-          <span class="mono">NUAE · Portfolio 2026</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT ME / PERSONA SPLIT (FLOWERS & SAINTS TACTILE 3D PORTRAIT) -->
-    <section id="persona" class="section-band" aria-labelledby="persona-heading">
-      <div class="container persona-split">
-        <div class="tactile-frame" data-parallax-y="-22" data-reveal>
-          <button
-            class="zoom-trigger"
-            type="button"
-            data-lightbox-src="assets/images/artist_3d.jpg"
-            data-lightbox-alt="Chân dung 3D sinh viên nghệ thuật cầm cọ vẽ và sổ phác thảo"
-            data-lightbox-caption="Hình minh họa đại diện 3D — Sinh viên ngành nghệ thuật kết hợp cọ vẽ truyền thống và công nghệ số (Có hỗ trợ AI tạo hình)"
-          >
-            <img src="assets/images/artist_3d.jpg" alt="Chân dung 3D sinh viên nghệ thuật cầm cọ vẽ và sổ phác thảo" loading="lazy" />
-          </button>
-          <div class="tactile-caption">
-            <span class="mono">3D Persona · Sinh viên NUAE</span>
-            <span class="mono" style="color:var(--rose);">Bấm để phóng to</span>
-          </div>
-        </div>
-
-        <div data-reveal>
-          <span class="mono">01 / Giới thiệu &amp; Định hướng</span>
-          <h2 id="persona-heading" style="margin-top:0.65rem;">
-            Giao điểm giữa <span class="rose-text">cảm quan mỹ thuật</span> và năng lực số
-          </h2>
-          <p style="color:var(--ink-soft);">
-            Xin chào, mình là <strong style="color:var(--ink);" data-student="hoTen">[Điền họ và tên sinh viên]</strong>, sinh viên ngành <span data-student="nganhHoc">[Điền ngành học]</span> tại Trường Đại học Sư phạm Nghệ thuật Trung ương.
-          </p>
-          <p style="color:var(--ink-soft);">
-            <strong style="color:var(--ink);">Mục tiêu học tập:</strong> Rèn luyện nền tảng tổ chức dữ liệu, tìm kiếm học thuật có kiểm chứng, hợp tác trực tuyến hiệu quả và ứng dụng trí tuệ nhân tạo như một trợ lý sáng tạo có trách nhiệm.
-          </p>
-          <p style="color:var(--ink-soft);">
-            <strong style="color:var(--ink);">Mục tiêu Portfolio:</strong> Tổng hợp trọn vẹn 06 bài tập thành phần vào một không gian trưng bày trực tuyến mạch lạc, dễ truy cập để giảng viên theo dõi quá trình học và phát triển hồ sơ năng lực cá nhân.
-          </p>
-
-          <div class="dossier-grid">
-            <div class="dossier-cell">
-              <span class="mono">Họ và tên</span>
-              <strong data-student="hoTen">[Điền họ và tên sinh viên]</strong>
-            </div>
-            <div class="dossier-cell">
-              <span class="mono">Mã sinh viên</span>
-              <strong data-student="maSV">[Điền mã sinh viên]</strong>
-            </div>
-            <div class="dossier-cell">
-              <span class="mono">Lớp / Khoa</span>
-              <strong><span data-student="lop">[Điền lớp]</span> — <span data-student="khoa">[Điền khoa]</span></strong>
-            </div>
-            <div class="dossier-cell">
-              <span class="mono">Ngành học</span>
-              <strong data-student="nganhHoc">[Điền ngành học]</strong>
-            </div>
-            <div class="dossier-cell full">
-              <span class="mono">Sở thích cá nhân</span>
-              <strong data-student="soThich">[Điền sở thích cá nhân]</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 PROJECTS SHOWCASE GRID (FLOWERS & SAINTS TACTILE CARDS) -->
-    <section id="projects-preview" class="section-band" aria-labelledby="projects-heading">
+    <!-- HERO · RURI FRAMED 2-COLUMN BOX + MANGA INK VIEWFINDER + THREE.JS -->
+    <section class="ruri-hero-section" aria-labelledby="about-heading">
       <div class="container">
-        <div class="section-header" data-reveal>
+        <div class="ruri-hero-frame">
+          <div class="ruri-hero-left">
+            <div>
+              <div class="hero-tag-row hero-anim">SINH VIÊN NGHỆ THUẬT · NUAE · INF2501</div>
+              <h1 id="about-heading" class="ruri-hero-title" data-split>PORTFOLIO<span class="accent-text">.</span></h1>
+              <p class="ruri-hero-sub hero-anim">HỒ SƠ CÔNG NGHỆ SỐ &amp; ỨNG DỤNG TRÍ TUỆ NHÂN TẠO.</p>
+            </div>
+
+            <div class="ruri-hero-bottom hero-anim">
+              <p class="ruri-hero-bio">
+                Không gian lưu trữ trực tuyến của <strong data-student="hoTen">[Điền họ và tên sinh viên]</strong> — hệ thống hóa trọn vẹn 06 bài tập thực hành từ Chương 1 đến Chương 6 theo đúng cấu trúc học phần INF2501.
+              </p>
+              <a class="split-cta" href="#selected-work">
+                <span class="split-cta-label">Xem 06 dự án</span>
+                <span class="split-cta-arrow" aria-hidden="true"><span>↗</span></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ruri-hero-visual">
+            <img
+              class="ruri-hero-art"
+              src="assets/images/hero_manga.jpg"
+              alt="Tranh minh họa mực manga sinh viên nghệ thuật cầm cọ vẽ và khung ngắm sáng tạo trên nền đỏ son"
+              fetchpriority="high"
+            />
+            <canvas id="hero-webgl" aria-hidden="true"></canvas>
+            <span class="hud-bracket-tl" aria-hidden="true"></span>
+            <span class="hud-code-tr" aria-hidden="true">[ 001 ]</span>
+            <span class="hud-crosshair" aria-hidden="true"></span>
+            <span class="hud-arc" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="hero-metrics-strip hero-anim" aria-label="Tổng quan Portfolio">
+          <div class="hero-metric-cell"><strong>06</strong><span>Bài tập thực hành (Chương 1–6)</span></div>
+          <div class="hero-metric-cell"><strong>09</strong><span>Trang Portfolio chuẩn Rubric</span></div>
+          <div class="hero-metric-cell"><strong>INF2501</strong><span>ĐH Sư phạm Nghệ thuật TW</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [ 01 ] / SELECTED WORK (RURI ASYMMETRIC SHOWCASE — BÀI 01, 02, 03) -->
+    <section id="selected-work" class="ruri-section" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="ruri-eyebrow-bar" data-reveal>
+          <span class="ruri-eyebrow">[ 01 ] / DỰ ÁN NỔI BẬT (CHƯƠNG 01 — 03)</span>
+          <span class="mono">3 / 6 BÀI THỰC HÀNH</span>
+        </div>
+
+        <!-- Row 1: 01 Bài 1 (60% 3:2 Left / 40% Right) -->
+        <article class="featured-row-1" data-reveal>
+          <a class="viewfinder-box vf-corners" href="bai1.html" aria-label="Mở trang Bài 1">
+            <img src="assets/images/cover_bai1.jpg" alt="Minh họa 3D quản lý tệp tin và thư mục" loading="lazy" />
+          </a>
           <div>
-            <span class="mono">02 / Danh mục thực hành</span>
-            <h2 id="projects-heading" style="margin-top:0.55rem; margin-bottom:0.5rem;">06 Dự án học phần <span class="rose-text">INF2501</span></h2>
-            <p>Mỗi bài tập được tổ chức thành trang chuyên biệt gồm mục tiêu, quá trình thực hiện và sản phẩm cuối cùng.</p>
+            <div class="proj-meta-line">
+              <span class="proj-index">01</span>
+              <span>Chương 1 · Mục 1.4 · 0,5 đ</span>
+            </div>
+            <h3 id="work-heading">Bài 1: Tệp tin và thư mục</h3>
+            <div class="proj-rule"></div>
+            <p class="proj-desc">
+              Thiết lập cấu trúc cây thư mục học tập khoa học, chuẩn hóa quy tắc đặt tên tệp không dấu và lưu trữ đám mây kèm ảnh chụp minh họa thực tế.
+            </p>
+            <a class="ruri-link" href="bai1.html">Xem chi tiết Bài 1 ↗</a>
           </div>
-          <a class="btn-secondary" href="projects.html">Mở trang lọc 06 dự án ↗</a>
-        </div>
+        </article>
 
-        <div class="projects-grid">
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
-              <img src="assets/images/cover_bai1.jpg" alt="Minh họa 3D quản lý tệp tin và thư mục" loading="lazy" />
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="mono">Chương 01 · 0,5 đ</span>
-                <span class="status-pill">Chờ cập nhật</span>
-              </div>
-              <h3>Bài 1: Tệp tin và thư mục</h3>
-              <p>Cấu trúc thư mục học tập tối ưu và quy tắc đặt tên tệp đồng nhất kèm ảnh chụp minh họa thực tế.</p>
-              <a class="work-link" href="bai1.html">Mở trang Bài 1</a>
-            </div>
-          </article>
-
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
+        <!-- Row 2: Staggered Asymmetric 02 Bài 2 (41% Tall) + 03 Bài 3 (54% Offset Landscape) -->
+        <div class="featured-row-2">
+          <article class="stagger-left" data-reveal>
+            <a class="viewfinder-box vf-corners" href="bai2.html" aria-label="Mở trang Bài 2">
               <img src="assets/images/cover_bai2.jpg" alt="Minh họa 3D tìm kiếm học thuật" loading="lazy" />
+            </a>
+            <div class="proj-meta-line">
+              <span class="proj-index">02</span>
+              <span>Chương 2 · Mục 2.4 · 0,75 đ</span>
             </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="mono">Chương 02 · 0,75 đ</span>
-                <span class="status-pill">Chờ cập nhật</span>
-              </div>
-              <h3>Bài 2: Tìm kiếm học thuật</h3>
-              <p>Truy vấn tài liệu bằng toán tử nâng cao trên Google Scholar và lập bảng đánh giá độ tin cậy nguồn tin.</p>
-              <a class="work-link" href="bai2.html">Mở trang Bài 2</a>
-            </div>
+            <h3>Bài 2: Tìm kiếm học thuật</h3>
+            <div class="proj-rule"></div>
+            <p class="proj-desc">
+              Truy vấn tài liệu khoa học bằng toán tử nâng cao trên Google Scholar và lập bảng đánh giá độ tin cậy nguồn tin.
+            </p>
+            <a class="ruri-link" href="bai2.html">Xem chi tiết Bài 2 ↗</a>
           </article>
 
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
+          <article class="stagger-right" data-reveal>
+            <div class="proj-meta-line">
+              <span class="proj-index">03</span>
+              <span>Chương 3 · Mục 3.4 · 0,75 đ</span>
+            </div>
+            <h3>Bài 3: Viết Prompt hiệu quả</h3>
+            <a class="viewfinder-box vf-corners" href="bai3.html" aria-label="Mở trang Bài 3">
               <img src="assets/images/cover_bai3.jpg" alt="Minh họa 3D viết Prompt hiệu quả" loading="lazy" />
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="mono">Chương 03 · 0,75 đ</span>
-                <span class="status-pill">Chờ cập nhật</span>
-              </div>
-              <h3>Bài 3: Viết Prompt hiệu quả</h3>
-              <p>So sánh trực quan giữa Prompt ban đầu và Prompt cải tiến cùng phân tích chất lượng đầu ra AI.</p>
-              <a class="work-link" href="bai3.html">Mở trang Bài 3</a>
-            </div>
-          </article>
-
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
-              <img src="assets/images/cover_bai4.jpg" alt="Minh họa 3D hợp tác trực tuyến" loading="lazy" />
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="mono">Chương 04 · 0,5 đ</span>
-                <span class="status-pill">Chờ cập nhật</span>
-              </div>
-              <h3>Bài 4: Hợp tác trực tuyến</h3>
-              <p>Minh chứng sử dụng công cụ quản lý dự án nhóm đám mây và quy trình phối hợp, góp ý trực tuyến.</p>
-              <a class="work-link" href="bai4.html">Mở trang Bài 4</a>
-            </div>
-          </article>
-
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
-              <img src="assets/images/cover_bai5.jpg" alt="Minh họa 3D sáng tạo nội dung số" loading="lazy" />
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="mono">Chương 05 · 1,0 đ</span>
-                <span class="status-pill">Chờ cập nhật</span>
-              </div>
-              <h3>Bài 5: Sáng tạo nội dung số</h3>
-              <p>Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ sáng tạo bởi AI.</p>
-              <a class="work-link" href="bai5.html">Mở trang Bài 5</a>
-            </div>
-          </article>
-
-          <article class="work-card" data-reveal>
-            <div class="work-thumb">
-              <img src="assets/images/infographic_ai_co_trach_nhiem.png" alt="Poster Infographic Sử dụng AI có trách nhiệm trong học thuật" loading="lazy" />
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="mono">Chương 06 · 0,5 đ</span>
-                <span class="status-pill status-done">Hoàn thiện 100%</span>
-              </div>
-              <h3>Bài 6: AI có trách nhiệm</h3>
-              <p>Phân tích chính sách đại học, 5 nguyên tắc cá nhân, Poster Infographic, PDF báo cáo và trắc nghiệm tương tác.</p>
-              <a class="work-link" href="bai6.html">Khám phá Bài 6</a>
-            </div>
+            </a>
+            <div class="proj-rule"></div>
+            <p class="proj-desc">
+              So sánh trực quan giữa Prompt vòng 1 và Prompt cải tiến có vai trò, ngữ cảnh, ràng buộc rõ ràng cùng phân tích đầu ra AI.
+            </p>
+            <a class="ruri-link" href="bai3.html">Xem chi tiết Bài 3 ↗</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SPOTLIGHT BÀI 6 · 5 PRINCIPLES + INFOGRAPHIC POSTER -->
-    <section id="spotlight-bai6" class="section-band" aria-labelledby="spotlight-heading">
-      <div class="container spotlight-split">
-        <div data-reveal>
-          <span class="mono">03 / Tiêu điểm đã hoàn thiện · Chương 06</span>
-          <h2 id="spotlight-heading" style="margin-top:0.6rem;">
-            Bộ 05 nguyên tắc <span class="rose-text">sử dụng AI</span> trong học thuật
-          </h2>
-          <p style="color:var(--ink-soft); max-width:54ch;">
-            Đúc kết từ nghiên cứu chính sách ĐHQGHN (QĐ 3499/QĐ-ĐHQGHN), NEU, quy định học phần INF2501 tại NUAE và thực hành đối chiếu nguồn cho đề tài bảo tồn di sản nghệ thuật Việt Nam.
-          </p>
-
-          <div class="principle-list">
-            <article class="principle-item" data-reveal>
-              <div class="idx">01</div>
-              <div>
-                <h3>AI là trợ lý, không thay thế tư duy</h3>
-                <p>Tự lập dàn ý gốc và giữ tiếng nói phân tích cá nhân xuyên suốt bài làm.</p>
-              </div>
-            </article>
-            <article class="principle-item" data-reveal>
-              <div class="idx">02</div>
-              <div>
-                <h3>Luôn kiểm chứng đa nguồn độc lập</h3>
-                <p>Đối chiếu mọi số liệu, trích dẫn trên Google Scholar để loại bỏ lỗi ảo giác thông tin.</p>
-              </div>
-            </article>
-            <article class="principle-item" data-reveal>
-              <div class="idx">03</div>
-              <div>
-                <h3>Minh bạch khai báo &amp; trích dẫn</h3>
-                <p>Ghi rõ tên công cụ AI, phiên bản và phạm vi hỗ trợ theo chuẩn APA 7th.</p>
-              </div>
-            </article>
-            <article class="principle-item" data-reveal>
-              <div class="idx">04</div>
-              <div>
-                <h3>Bảo vệ quyền riêng tư &amp; dữ liệu</h3>
-                <p>Không tải thông tin cá nhân nhạy cảm hay tài liệu nội bộ lên nền tảng AI công cộng.</p>
-              </div>
-            </article>
-            <article class="principle-item" data-reveal>
-              <div class="idx">05</div>
-              <div>
-                <h3>Tôn trọng bản quyền &amp; giá trị nghệ thuật</h3>
-                <p>Không sao chép phong cách trái phép; đặt tính nguyên bản của người học lên hàng đầu.</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="cta-row" style="margin-top:2rem;">
-            <a class="btn-primary" href="bai6.html">Đọc toàn văn Bài 6 &amp; Làm trắc nghiệm ↗</a>
-            <a class="btn-secondary" href="assets/BaoCao_Bai6_Chot_5Trang.pdf" target="_blank" rel="noopener">Mở PDF (5 trang)</a>
-          </div>
+    <!-- [ 02 ] / MORE PROJECTS (RURI ARCHIVE INDEX LIST — BÀI 04, 05, 06) -->
+    <section id="more-projects" class="ruri-section" aria-labelledby="more-heading">
+      <div class="container">
+        <div class="ruri-eyebrow-bar" data-reveal>
+          <span class="ruri-eyebrow">[ 02 ] / CÁC DỰ ÁN TIẾP THEO (CHƯƠNG 04 — 06)</span>
+          <span class="mono">LƯU TRỮ HỌC PHẦN</span>
         </div>
 
-        <aside class="poster-card" data-reveal>
-          <button
-            class="zoom-trigger"
-            type="button"
-            data-lightbox-src="assets/images/infographic_ai_co_trach_nhiem.png"
-            data-lightbox-alt="Poster Infographic 5 nguyên tắc sử dụng AI có trách nhiệm trong học thuật"
-            data-lightbox-caption="Poster Infographic Bài 6: Sử dụng AI có trách nhiệm trong học thuật (INF2501)"
-          >
-            <img src="assets/images/infographic_ai_co_trach_nhiem.png" alt="Poster Infographic 5 nguyên tắc sử dụng AI có trách nhiệm trong học thuật" loading="lazy" />
-          </button>
-          <div class="tactile-caption" style="padding:0.8rem 0.35rem 0.2rem;">
-            <span class="mono">Infographic · Bài 6</span>
-            <span class="mono" style="color:var(--rose);">Bấm để phóng to</span>
+        <div class="archive-split">
+          <div data-reveal>
+            <h2 id="more-heading">TIẾP NỐI<br />HÀNH TRÌNH<span class="accent-text">.</span></h2>
+            <p style="color:var(--ink-soft); max-width:34ch;">
+              Từ hợp tác nhóm trực tuyến, sáng tạo nội dung số với AI cho tới xây dựng bộ nguyên tắc liêm chính học thuật.
+            </p>
           </div>
-        </aside>
+
+          <div data-reveal>
+            <div class="archive-rows">
+              <a class="archive-row" href="bai4.html">
+                <span class="archive-row-num">04</span>
+                <div class="archive-thumb"><img src="assets/images/cover_bai4.jpg" alt="Minh họa 3D Bài 4" loading="lazy" /></div>
+                <div>
+                  <h3>Bài 4: Hợp tác trực tuyến</h3>
+                  <span class="mono">Chương 4 · Mục 4.4 · 0,5 đ · Chờ cập nhật</span>
+                </div>
+                <span class="archive-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a class="archive-row" href="bai5.html">
+                <span class="archive-row-num">05</span>
+                <div class="archive-thumb"><img src="assets/images/cover_bai5.jpg" alt="Minh họa 3D Bài 5" loading="lazy" /></div>
+                <div>
+                  <h3>Bài 5: Sáng tạo nội dung số</h3>
+                  <span class="mono">Chương 5 · Mục 5.4 · 1,0 đ · Chờ cập nhật</span>
+                </div>
+                <span class="archive-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a class="archive-row" href="bai6.html">
+                <span class="archive-row-num">06</span>
+                <div class="archive-thumb"><img src="assets/images/infographic_ai_co_trach_nhiem.png" alt="Poster Infographic Bài 6" loading="lazy" /></div>
+                <div>
+                  <h3>Bài 6: AI có trách nhiệm</h3>
+                  <span class="mono" style="color:var(--accent);">Chương 6 · Mục 6.4 · 0,5 đ · Hoàn thiện 100%</span>
+                </div>
+                <span class="archive-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="archive-footer-link">
+              <a class="ruri-link" href="projects.html">Xem tất cả 06 bài tập ↗</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- CLOSING BAND -->
-    <section class="closing-band" aria-label="Chuyển tiếp cuối trang">
-      <div class="container" data-reveal>
-        <span class="mono">04 / Khép lại hành trình học phần</span>
-        <h2 style="margin-top:0.75rem;">Tổng kết trải nghiệm <span class="rose-text">INF2501</span></h2>
-        <div class="cta-row" style="justify-content:center;">
-          <a class="btn-primary" href="conclusion.html">Đọc trang Tổng kết ↗</a>
-          <a class="btn-secondary" href="projects.html">Toàn bộ danh mục 06 dự án</a>
+    <!-- [ 03 ] / IN THE MARGINS (RURI INTERACTIVE BENTO STUDY GRID) -->
+    <section id="margins" class="ruri-section" aria-labelledby="margins-heading">
+      <div class="container">
+        <div class="ruri-eyebrow-bar" data-reveal>
+          <span class="ruri-eyebrow">[ 03 ] / BÊN LỀ &amp; TƯƠNG TÁC</span>
+          <span class="mono">BẤM TRỰC TIẾP VÀO THẺ ĐỂ THỬ</span>
+        </div>
+
+        <div class="margins-head" data-reveal>
+          <h2 id="margins-heading" style="margin-bottom:0;">GÓC THỰC HÀNH<span class="accent-text">.</span></h2>
+          <p>Ba mảnh ghi chép tương tác tóm lược tư duy học phần — từ quản trị dữ liệu, kỹ thuật Prompt cho đến bộ 5 nguyên tắc đạo đức AI.</p>
+        </div>
+
+        <div class="margins-bento">
+          <div class="margin-study-card" data-reveal>
+            <div id="margin-forms-card" class="margin-visual large vf-corners" role="button" tabindex="0" aria-label="Chuyển đổi 3 chặng kỹ năng số">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="color:rgba(245,240,233,0.72);">[ 002 ] INTERACTIVE STUDY</span>
+                <span class="mono" style="color:var(--accent);">CLICK ĐỂ ĐỔI CHẶNG ↻</span>
+              </div>
+
+              <div class="study-shapes" aria-hidden="true">
+                <div class="study-panel"></div>
+                <div class="study-panel"></div>
+                <div class="study-panel"></div>
+                <div class="study-orb"></div>
+              </div>
+
+              <p data-study-label style="font-family:var(--font-mono); font-size:0.84rem; margin:0; color:#f5f0e9;">
+                01 / Dữ liệu &amp; Tìm kiếm học thuật (Bài 1–2)
+              </p>
+            </div>
+            <div class="margin-caption">
+              <span>01 / BA CHẶNG NĂNG LỰC SỐ</span>
+              <span>INTERACTIVE</span>
+            </div>
+          </div>
+
+          <div class="margin-stack">
+            <div class="margin-study-card" data-reveal>
+              <div id="margin-type-card" class="margin-visual crimson" role="button" tabindex="0" aria-label="Chuyển đổi ghi chú tư duy Prompt">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="mono" style="color:#001e25;">[ 003 ] PROMPT LOGIC</span>
+                  <span class="mono" style="color:#f5f0e9;">+ CLICK</span>
+                </div>
+                <div class="crimson-glyph">Aa 06.</div>
+                <p data-type-note style="margin:0; font-size:0.88rem; color:#001e25; font-weight:500;">
+                  Bấm để chuyển chế độ đối chiếu — Tư duy mỹ thuật × Công cụ số.
+                </p>
+              </div>
+              <div class="margin-caption">
+                <span>02 / TƯ DUY PROMPT</span>
+                <span>TYPOGRAPHY</span>
+              </div>
+            </div>
+
+            <div class="margin-study-card" data-reveal>
+              <div class="margin-visual paper">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="mono">[ 004 ] BÀI 6 · ETHICS LAB</span>
+                  <span class="mono" style="color:var(--accent);">5 TÌNH HUỐNG</span>
+                </div>
+                <p style="margin-block:0.85rem; color:var(--ink-soft); font-size:0.92rem;">
+                  Thử phân biệt hỗ trợ hợp lý vs gian lận học thuật, xem Poster Infographic toàn màn hình và tải báo cáo PDF 5 trang.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
+                  <a class="ruri-link" href="bai6.html#ethics-lab">Mở bài trắc nghiệm ↗</a>
+                  <button
+                    class="ruri-link"
+                    type="button"
+                    style="background:transparent; border-top:0; border-left:0; border-right:0; cursor:pointer;"
+                    data-lightbox-src="assets/images/infographic_ai_co_trach_nhiem.png"
+                    data-lightbox-alt="Poster Infographic Sử dụng AI có trách nhiệm"
+                    data-lightbox-caption="Poster Infographic Bài 6: Sử dụng AI có trách nhiệm trong học thuật (INF2501)"
+                  >Xem Poster ↗</button>
+                </div>
+              </div>
+              <div class="margin-caption">
+                <span>03 / AI CÓ TRÁCH NHIỆM</span>
+                <span>BÀI 6 · LAB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [ 04 ] / ABOUT ME (RUBRIC 1.5 Đ — MANGA + 3D SWITCHABLE PORTRAIT & DOSSIER) -->
+    <section id="persona" class="ruri-section" aria-labelledby="persona-heading">
+      <div class="container">
+        <div class="ruri-eyebrow-bar" data-reveal>
+          <span class="ruri-eyebrow">[ 04 ] / GIỚI THIỆU &amp; HỒ SƠ SINH VIÊN</span>
+          <span class="mono">ABOUT ME · 1,5 ĐIỂM</span>
+        </div>
+
+        <div class="about-split">
+          <div data-reveal>
+            <div class="about-portrait-frame">
+              <button
+                id="about-portrait-trigger"
+                class="zoom-trigger"
+                type="button"
+                data-lightbox-src="assets/images/about_manga.jpg"
+                data-lightbox-alt="Chân dung minh họa manga sinh viên nghệ thuật NUAE"
+                data-lightbox-caption="Minh họa đại diện phong cách Manga Ink — Sinh viên Trường ĐH Sư phạm Nghệ thuật Trung ương"
+              >
+                <img id="about-portrait-img" src="assets/images/about_manga.jpg" alt="Chân dung minh họa manga sinh viên nghệ thuật NUAE" loading="lazy" />
+              </button>
+            </div>
+            <div class="portrait-switch-bar" role="group" aria-label="Chuyển kiểu ảnh đại diện">
+              <button
+                class="portrait-switch-btn"
+                type="button"
+                aria-pressed="true"
+                data-portrait-src="assets/images/about_manga.jpg"
+                data-portrait-caption="Minh họa đại diện phong cách Manga Ink — Sinh viên NUAE"
+              >Manga Ink</button>
+              <button
+                class="portrait-switch-btn"
+                type="button"
+                aria-pressed="false"
+                data-portrait-src="assets/images/artist_3d.jpg"
+                data-portrait-caption="Chân dung đại diện 3D — Sinh viên nghệ thuật cầm cọ vẽ &amp; sổ phác thảo"
+              >Chân dung 3D</button>
+            </div>
+          </div>
+
+          <div data-reveal>
+            <h2 id="persona-heading">VỀ TÁC GIẢ<span class="accent-text">.</span></h2>
+            <p style="color:var(--ink-soft);">
+              Xin chào, mình là <strong style="color:var(--ink);" data-student="hoTen">[Điền họ và tên sinh viên]</strong>, sinh viên ngành <span data-student="nganhHoc">[Điền ngành học]</span> tại Trường Đại học Sư phạm Nghệ thuật Trung ương.
+            </p>
+            <p style="color:var(--ink-soft);">
+              <strong style="color:var(--ink);">Mục tiêu học tập:</strong> Rèn luyện kỷ luật quản lý dữ liệu, kỹ năng tìm kiếm học thuật có kiểm chứng, làm việc nhóm trực tuyến hiệu quả và ứng dụng trí tuệ nhân tạo có trách nhiệm trong học tập.
+            </p>
+            <p style="color:var(--ink-soft);">
+              <strong style="color:var(--ink);">Mục tiêu Portfolio:</strong> Tổng hợp toàn bộ 06 bài tập thực hành vào một website có thẩm mỹ mỹ thuật rõ ràng, truy cập công khai để giảng viên thuận tiện chấm điểm và làm tiền đề xây dựng hồ sơ năng lực cá nhân.
+            </p>
+
+            <div class="dossier-grid">
+              <div class="dossier-cell"><span>Họ và tên</span><strong data-student="hoTen">[Điền họ và tên sinh viên]</strong></div>
+              <div class="dossier-cell"><span>Mã sinh viên</span><strong data-student="maSV">[Điền mã sinh viên]</strong></div>
+              <div class="dossier-cell"><span>Lớp / Khoa</span><strong><span data-student="lop">[Điền lớp]</span> — <span data-student="khoa">[Điền khoa]</span></strong></div>
+              <div class="dossier-cell"><span>Ngành học</span><strong data-student="nganhHoc">[Điền ngành học]</strong></div>
+              <div class="dossier-cell full"><span>Sở thích cá nhân</span><strong data-student="soThich">[Điền sở thích cá nhân]</strong></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -381,7 +399,42 @@
     <img id="lightbox-img" class="lightbox-img" src="" alt="" />
   </dialog>
 
+  <section class="footer-upper" aria-label="Điều hướng nhanh cuối trang">
+    <div class="container">
+      <div class="ruri-eyebrow-bar">
+        <span class="ruri-eyebrow">[ 05 ] / TỔNG KẾT &amp; ĐIỀU HƯỚNG</span>
+        <span class="mono">NUAE · INF2501 · 2026</span>
+      </div>
+      <div class="footer-cta-grid">
+        <div>
+          <h2 style="margin-bottom:0;">KHÉP LẠI<br />HÀNH TRÌNH<span class="accent-text">.</span></h2>
+        </div>
+        <div>
+          <div class="footer-accent-bar"></div>
+          <p style="color:var(--ink-soft); max-width:44ch; margin-bottom:1.5rem;">
+            Toàn bộ 06 bài tập thực hành, cảm nhận cá nhân và sản phẩm học phần Công nghệ số &amp; Ứng dụng AI đều được hệ thống hóa công khai trong Portfolio này.
+          </p>
+          <a class="split-cta" href="conclusion.html">
+            <span class="split-cta-label">Đọc trang Tổng kết</span>
+            <span class="split-cta-arrow" aria-hidden="true"><span>↗</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-index-row">
+        <span class="ruri-eyebrow">SITE INDEX / 01—09</span>
+        <div class="footer-index-links">
+          <a class="ruri-link" href="index.html">Giới thiệu ↗</a>
+          <a class="ruri-link" href="projects.html">06 Dự án ↗</a>
+          <a class="ruri-link" href="conclusion.html">Tổng kết ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="site-footer">
+    <div class="container">
+      <div class="footer-wordmark" aria-hidden="true">INF2501<span class="dot">.</span></div>
+    </div>
     <div class="footer-inner">
       <p><strong><span data-student="hoTen">[Điền họ và tên sinh viên]</span></strong> — MSSV: <span data-student="maSV">[Điền mã sinh viên]</span> — Lớp: <span data-student="lop">[Điền lớp]</span></p>
       <p>Học phần: <span data-student="hocPhan">Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</span></p>

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bài 5 — Portfolio INF2501</title>
-  <script>try{if(localStorage.getItem("v0-theme")==="light"){document.documentElement.dataset.theme="light";}}catch{}</script>
+  <script>try{if(localStorage.getItem("ruri-theme")==="dark"){document.documentElement.dataset.theme="dark";}}catch{}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
             <li class="nav-dropdown">
               <button class="dropdown-trigger nav-menu-link" type="button" aria-expanded="false" aria-controls="projects-submenu" popovertarget="projects-submenu">
                 <span>Dự án</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
@@ -61,7 +61,7 @@
         <div class="theme-switch-slot">
           <div class="theme-toggle-switch">
             <label class="theme-switch-label" title="Chuyển đổi giao diện Sáng / Tối">
-              <input id="theme-toggle" type="checkbox" class="theme-switch-checkbox" aria-label="Chuyển đổi giao diện Sáng / Tối" />
+              <input id="theme-toggle" type="checkbox" class="theme-switch-checkbox" aria-label="Chuyển đổi giao diện Sáng / Tối" checked />
               <span class="theme-switch-slider"></span>
             </label>
           </div>
@@ -73,15 +73,20 @@
   <main id="main-content">
     <section class="page-header">
       <div class="container">
-        <p class="breadcrumb"><a href="projects.html">Dự án</a> / Chương 5: Sáng tạo nội dung số</p>
-        <h1 data-split>Bài tập 5 (Mục 5.4): Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h1>
-        <p class="lead">Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) có sự hỗ trợ của công cụ AI tạo sinh.</p>
+        <div class="ruri-eyebrow-bar">
+          <span class="ruri-eyebrow">[ 05 ] / CHƯƠNG 5 · SÁNG TẠO NỘI DUNG SỐ</span>
+          <a class="mono" href="projects.html">← QUAY LẠI DỰ ÁN</a>
+        </div>
+        <div class="page-header-grid">
+          <h1 data-split>Bài tập 5: Sáng tạo nội dung với AI<span class="accent-text">.</span></h1>
+          <p class="lead">Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) có sự hỗ trợ của công cụ AI tạo sinh.</p>
+        </div>
       </div>
     </section>
 
     <div class="container case-layout">
       <aside class="case-rail" aria-label="Thông tin bài tập">
-        <div class="rail-title">Hồ sơ bài tập</div>
+        <div class="rail-title">Hồ sơ bài tập · 05</div>
         <div class="rail-meta">
           <div><span>Trọng số</span><strong>1,0 / 4,0 điểm</strong></div>
           <div><span>Trạng thái</span><strong>Chờ cập nhật bài SV</strong></div>
@@ -115,8 +120,11 @@
         </article>
 
         <nav class="case-nav" aria-label="Điều hướng giữa các bài tập">
-          <a class="btn-secondary" href="bai4.html">← Bài 4: Hợp tác trực tuyến</a>
-          <a class="btn-primary" href="bai6.html">Bài 6: AI có trách nhiệm →</a>
+          <a class="btn-sharp" href="bai4.html">← Bài 4: Hợp tác trực tuyến</a>
+          <a class="split-cta" href="bai6.html">
+            <span class="split-cta-label">Bài 6: AI có trách nhiệm</span>
+            <span class="split-cta-arrow" aria-hidden="true"><span>→</span></span>
+          </a>
         </nav>
       </div>
     </div>
@@ -132,7 +140,42 @@
     <img id="lightbox-img" class="lightbox-img" src="" alt="" />
   </dialog>
 
+  <section class="footer-upper" aria-label="Điều hướng nhanh cuối trang">
+    <div class="container">
+      <div class="ruri-eyebrow-bar">
+        <span class="ruri-eyebrow">[ 05 ] / TỔNG KẾT &amp; ĐIỀU HƯỚNG</span>
+        <span class="mono">NUAE · INF2501 · 2026</span>
+      </div>
+      <div class="footer-cta-grid">
+        <div>
+          <h2 style="margin-bottom:0;">KHÉP LẠI<br />HÀNH TRÌNH<span class="accent-text">.</span></h2>
+        </div>
+        <div>
+          <div class="footer-accent-bar"></div>
+          <p style="color:var(--ink-soft); max-width:44ch; margin-bottom:1.5rem;">
+            Toàn bộ 06 bài tập thực hành, cảm nhận cá nhân và sản phẩm học phần Công nghệ số &amp; Ứng dụng AI đều được hệ thống hóa công khai trong Portfolio này.
+          </p>
+          <a class="split-cta" href="conclusion.html">
+            <span class="split-cta-label">Đọc trang Tổng kết</span>
+            <span class="split-cta-arrow" aria-hidden="true"><span>↗</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-index-row">
+        <span class="ruri-eyebrow">SITE INDEX / 01—09</span>
+        <div class="footer-index-links">
+          <a class="ruri-link" href="index.html">Giới thiệu ↗</a>
+          <a class="ruri-link" href="projects.html">06 Dự án ↗</a>
+          <a class="ruri-link" href="conclusion.html">Tổng kết ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="site-footer">
+    <div class="container">
+      <div class="footer-wordmark" aria-hidden="true">INF2501<span class="dot">.</span></div>
+    </div>
     <div class="footer-inner">
       <p><strong><span data-student="hoTen">[Điền họ và tên sinh viên]</span></strong> — MSSV: <span data-student="maSV">[Điền mã sinh viên]</span> — Lớp: <span data-student="lop">[Điền lớp]</span></p>
       <p>Học phần: <span data-student="hocPhan">Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo (INF2501)</span></p>
