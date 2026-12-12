@@ -346,26 +346,30 @@ function initResponsiveNav() {
     }
   });
 
+  const positionSubmenu = () => {
+    if (!header.classList.contains("is-wide") || !submenu.matches(":popover-open")) return;
+    const tr = trigger.getBoundingClientRect();
+    const sw = submenu.offsetWidth || 320;
+    const sh = submenu.offsetHeight || 320;
+    let top = tr.bottom + 12;
+    if (top + sh > window.innerHeight - 12) {
+      top = Math.max(12, tr.top - sh - 12);
+    }
+    const centerLeft = tr.left + tr.width / 2 - sw / 2;
+    const left = Math.min(Math.max(12, centerLeft), window.innerWidth - sw - 12);
+    submenu.style.top = `${Math.round(top)}px`;
+    submenu.style.left = `${Math.round(left)}px`;
+  };
+
   submenu.addEventListener("toggle", (e) => {
     if (!header.classList.contains("is-wide")) return;
     const isOpen = e.newState === "open";
     trigger.setAttribute("aria-expanded", String(isOpen));
     if (!isOpen) isHoverPreview = false;
-
-    if (isOpen) {
-      const supportsAnchor = CSS.supports("position-anchor", "--projects-trigger") && CSS.supports("position-area", "block-end");
-      const sr0 = submenu.getBoundingClientRect();
-      if (!supportsAnchor || (sr0.top <= 4 && sr0.left <= 4)) {
-        const tr = trigger.getBoundingClientRect();
-        const sr = submenu.getBoundingClientRect();
-        let top = tr.bottom + 8;
-        if (top + sr.height > window.innerHeight) top = Math.max(8, tr.top - sr.height - 8);
-        const left = Math.min(Math.max(8, tr.right - sr.width), window.innerWidth - sr.width - 8);
-        submenu.style.top = `${top}px`;
-        submenu.style.left = `${left}px`;
-      }
-    }
+    if (isOpen) positionSubmenu();
   });
+
+  window.addEventListener("resize", positionSubmenu, { passive: true });
 
   dropdown.addEventListener("pointerenter", (e) => {
     if (!header.classList.contains("is-wide")) return;
